@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Program — H.Y.D.R.A.T.E. Sovereignty™</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .step-item {
+      display:grid; grid-template-columns:72px 1fr;
+      border-bottom:1px solid rgba(44,74,110,.09);
+      padding:1.8rem 0; transition:background .25s;
+    }
+    .step-item:hover { background:rgba(122,158,142,.06); }
+    .step-number { font-family:'Great Vibes',cursive; font-size:2.8rem; color:var(--sage); opacity:.6; line-height:1; padding-top:.15rem; }
+    .step-content h3 { font-weight:600; font-size:1.1rem; color:var(--navy); margin-bottom:.4rem; letter-spacing:.015em; }
+    .step-content p { font-size:.98rem; font-style:italic; color:var(--text-mid); line-height:1.7; }
+
+    .hydrate-grid { display:grid; gap:1.4rem; margin-top:2.8rem; }
+    .hydrate-item {
+      display:grid; grid-template-columns:92px 1fr; gap:1.4rem;
+      padding:1.8rem; background:var(--cream);
+      border-left:3px solid var(--sage); transition:all .3s;
+    }
+    .hydrate-item:hover { border-left-color:var(--navy); transform:translateX(4px); }
+    .hydrate-letter { font-family:'Great Vibes',cursive; font-size:3.8rem; color:var(--navy); line-height:1; opacity:.68; }
+    .hydrate-content h3 {
+      font-family:'Cormorant Garamond',serif; font-weight:600;
+      font-size:1.2rem; color:var(--navy); margin-bottom:.45rem;
+    }
+    .hydrate-content p { font-size:1.02rem; font-style:italic; color:var(--text-mid); line-height:1.75; }
+
+    .philosophy { background:var(--navy-deep); color:var(--cream); }
+    .philosophy .section-label { color:var(--sage-light); }
+    .philosophy .section-title { color:var(--cream); }
+    .philosophy .section-title span {
+      display:block;
+      font-family:'Jost',sans-serif; font-weight:300;
+      font-size:clamp(.8rem,1.5vw,.95rem);
+      letter-spacing:.25em; text-transform:uppercase;
+      color:var(--sage-light); margin-top:.6rem;
+    }
+    .pillow-fort-intro {
+      font-size:clamp(1.02rem,2vw,1.18rem); font-style:italic;
+      color:rgba(245,240,232,.82); line-height:1.95; margin-bottom:3rem;
+      border-left:2px solid var(--sage); padding-left:1.8rem;
+    }
+    .pillow-fort-intro strong { color:var(--sage-light); font-style:normal; font-weight:600; }
+    .pillow-fort-intro em { color:rgba(245,240,232,.95); font-style:italic; }
+    .philosophy-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:1.8rem; margin-top:2rem;
+    }
+    .philosophy-card { padding:2rem; border:1px solid rgba(255,255,255,.1); transition:all .3s; }
+    .philosophy-card:hover { border-color:var(--sage); transform:translateY(-4px); }
+    .philosophy-card h3 { font-family:'Great Vibes',cursive; font-size:1.75rem; color:var(--sage-light); margin-bottom:.7rem; }
+    .philosophy-card p { font-size:1rem; line-height:1.75; color:rgba(245,240,232,.78); font-style:italic; }
+    .steps-section { background:var(--cream); }
+
+    /* WHY THIS EXISTS */
+    .about-section { background:var(--warm-white); }
+    .about-section p {
+      font-size:1.08rem; font-style:italic; color:var(--text-mid);
+      line-height:1.95; margin-bottom:1.5rem;
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">H.Y.D.R.A.T.E.</a>
+  <ul class="nav-links">
+    <li><a href="program.html" class="active">The Program</a></li>
+    <li><a href="blue-sheet.html">Blue Sheet</a></li>
+    <li><a href="lab.html">The Lab</a></li>
+    <li><a href="references.html">References</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="journey.html">The Journey</a></li>
+    <li><a href="speaker.html">Speaker</a></li>
+    <li><a href="index.html#connect">Connect</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div class="section-inner" style="position:relative;z-index:1;">
+    <span class="section-label">The Program</span>
+    <h1 class="section-title">A Nervous System Manual</h1>
+    <p class="section-intro">Grounded in neuroscience. Free of shame. Built on the biology of how healing actually happens.</p>
+  </div>
+</section>
+
+<!-- PHILOSOPHY / THE PILLOW FORT -->
+<section class="philosophy" id="philosophy">
+  <div class="section-inner">
+    <span class="section-label">The Foundation</span>
+    <h2 class="section-title">A different starting point
+      <span>The Pillow Fort</span>
+    </h2>
+
+    <p class="pillow-fort-intro">
+      Before you had words, you were already forming your nervous system.<br><br>
+      You took whatever was available — silence, performance, humor, rage, invisibility —
+      and constructed the best defense a child could make.
+      <strong>It was brilliant.</strong>
+      It was exactly right for the materials you had and the threat you were facing.<br><br>
+      But a pillow fort is supposed to be for play.
+      <em>To wish it were more is the heart of this program.</em><br><br>
+      In a healthy system, a secure adult builds the fort <em>with</em> you.
+      They are your safety outside the fort until it becomes architecture.
+      It was their biological responsibility to provide co-regulation
+      when you were <strong>biologically incapable</strong> of creating that regulation yourself.
+      It was a failure of environment — not <em>your</em> failure to thrive.<br><br>
+      Many of us have walked proudly into adulthood still using the same fort,
+      stuck in the past, confused when our boundaries don't seem to hold.
+      That crucial stage of development got skipped? Who cares?
+      <strong>We'll build a bridge from popsicle sticks if we have to,
+      because we will not be snuffed out.</strong><br><br>
+      So our young, primitive — <em>instinctually brilliant</em> — selves made a plan,
+      and that plan worked, because here we are.
+      We should be proud of our little prodigy.<br><br>
+      But without improved architecture, we are acting from
+      <strong>a vault with no door.</strong>
+      A giving tree. A human doing, absent of being.<br><br>
+      With command of your nervous system, you can change that —
+      at any point in your life. That is the nature of neuroplasticity.
+    </p>
+
+    <div class="philosophy-grid">
+      <div class="philosophy-card">
+        <h3>No shame</h3>
+        <p>Shame is not a recovery tool. Shame is the disease. This program begins with that truth and never contradicts it.</p>
+      </div>
+      <div class="philosophy-card">
+        <h3>No god</h3>
+        <p>Your nervous system does not answer to a higher power. It answers to safety, connection, and biology. We work with what is real.</p>
+      </div>
+      <div class="philosophy-card">
+        <h3>Sovereignty</h3>
+        <p>The goal is not sobriety through surrender. It is genuine self-governance — understanding your own system well enough to work with it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps-section" id="steps">
+  <div class="section-inner">
+    <span class="section-label">The Program</span>
+    <h2 class="section-title">Twelve Steps</h2>
+    <p class="section-intro">Grounded in neuroscience. Free of shame. Built on the biology of how healing actually happens.</p>
+    <!-- NOTE: this is the original Twelve Steps text from your current live site.
+         If you have the updated Eleven Steps to Sovereignty wording from your other
+         working session, send it over and I'll swap it in directly. -->
+    <div>
+
+      <div class="step-item">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Powerlessness is a learned behavior.</h3>
+          <p>It can be unlearned. Your brain adapted to uncontrollable experiences. That is not a moral failing — that is neurology. And neurology can change.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Check your voltage.</h3>
+          <p>If you are at two percent, you have no agency. Rest and recharge, or give up autonomy entirely. Check for leaks. A phone at two percent is not a bad phone — it is depleted.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Agency is restored naturally.</h3>
+          <p>When your nervous system recognizes true safety — the absence of danger and the presence of connection — agency returns on its own.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>Focus your curiosity inward.</h3>
+          <p>Curiosity and shame cannot occupy the same space. Gently examine the behavior of your nervous system today, and avoid binging on the past.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <h3>These behaviors were adaptations to a failing environment.</h3>
+          <p>If your environment had supported your nervous system, you would not be here.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">6</div>
+        <div class="step-content">
+          <h3>We acknowledge these behaviors have outrun their usefulness.</h3>
+          <p>We develop new ones through curiosity and routine. You are not removing defects. You are updating software.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">7</div>
+        <div class="step-content">
+          <h3>Neuroplasticity means we can form new neural pathways at any stage in our lives.</h3>
+          <p>You are not too far gone. The brain is not frozen. Identity is not fixed.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">8</div>
+        <div class="step-content">
+          <h3>Connection is essential to survive.</h3>
+          <p>We seek to add or mend as many meaningful connections as we are able — especially with ourselves. When you stop blaming yourself, you start becoming whole. In many of us is a feral child that survived on grit alone, waiting for their acknowledgment.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">9</div>
+        <div class="step-content">
+          <h3>We examine our behaviors through the lens of a regulated nervous system.</h3>
+          <p>Before we judge them or force them to change. Those behaviors protect the asset. We examine the reason for the fence before we tear it down.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">10</div>
+        <div class="step-content">
+          <h3>As we are able, we revisit defining moments.</h3>
+          <p>We reassess them, mending or building fences where necessary. Memory is not a recording — it is a reconstruction. A regulated nervous system sees the world with refreshed eyes.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">11</div>
+        <div class="step-content">
+          <h3>Through a calm lens and with increasing regulation, we expand.</h3>
+          <p>We develop resilience and greater sovereignty over our nervous system. This is not a destination. It is a capacity that grows with practice and compounds over time.</p>
+        </div>
+      </div>
+
+      <div class="step-item" style="border-bottom:none;">
+        <div class="step-number">12</div>
+        <div class="step-content">
+          <h3>Once we regulate our own nervous system, we become less dependent on others.</h3>
+          <p>Your calm presence may help others co-regulate — but your boundaries come first. Always.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:3rem;text-align:center;">
+      <a href="blue-sheet.html" class="btn-primary">Begin with the Blue Sheet</a>
+    </div>
+  </div>
+</section>
+
+<!-- HYDRATE -->
+<section style="background:var(--warm-white);" id="hydrate">
+  <div class="section-inner-wide">
+    <span class="section-label">The Framework</span>
+    <h2 class="section-title">H.Y.D.R.A.T.E.<span style="font-family:'Jost',sans-serif;font-size:1rem;font-weight:200;vertical-align:super;">™</span></h2>
+    <p class="section-intro">Seven principles. One operating system. Your nervous system has biological limits — and extraordinary capacity when those limits are respected.</p>
+    <div class="hydrate-grid">
+
+      <div class="hydrate-item">
+        <div class="hydrate-letter">H</div>
+        <div class="hydrate-content">
+          <h3>Honor the pace, loosen the brace</h3>
+          <p>Your system has biological limits. That tension holding you? That's your nervous system urging caution because the surge behind the tension is unavoidable. Titration is the key to mastery.</p>
+        </div>
+      </div>
+
+      <div class="hydrate-item">
+        <div class="hydrate-letter">Y</div>
+        <div class="hydrate-content">
+          <h3>You Have Control</h3>
+          <p>Control is yours once you're safe enough to manage it. Agency comes naturally, and increases by leveling up your hands.</p>
+        </div>
+      </div>
+
+      <div class="hydrate-item">
+        <div class="hydrate-letter">D</div>
+        <div class="hydrate-content">
+          <h3>Defy Uncle Shame</h3>
+          <p>We refuse the critic's demand for productivity over presence. We name the critic and tell them where to stick it. We have evidence.</p>
+        </div>
+      </div>
+
+      <div class="hydrate-item">
+        <div class="hydrate-letter">R</div>
+        <div class="hydrate-content">
+          <h3>Recognize your Resilience</h3>
+          <p>The stubbornness that held you back is the exact force that will carry you forward. You were immovable until you were ready. Now here you are, directing that energy on your own terms.</p>
+        </div>
+      </div>
+
+      <div class="hydrate-item">
+        <div class="hydrate-letter">A</div>
+        <div class="hydrate-content">
+          <h3>Ask the Body</h3>
+          <p>Our bodies speak a language older than words. We do not relive the story — we tune in for sensation. If your nervous system is the child, your physical tension is their voice. Listen to it.</p>
+        </div>
+      </div>
+
+      <div class="hydrate-item">
+        <div class="hydrate-letter">T</div>
+        <div class="hydrate-content">
+          <h3>Trickle Charge</h3>
+          <p>You cannot fast-charge a deep-cycled battery. We take small sips of safety so we do not blow a fuse. We train the brain to recognize that the emergency is over, and safety is a reality.</p>
+        </div>
+      </div>
+
+      <div class="hydrate-item">
+        <div class="hydrate-letter">E</div>
+        <div class="hydrate-content">
+          <h3>Expand Your Technique</h3>
+          <p>Through gentle curiosity and the support of trusted peers, we move from pillow forts to architecture. We build the skills to regulate ourselves and find our way home.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY THIS EXISTS -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <span class="section-label">The Origin</span>
+    <h2 class="section-title">Why this exists</h2>
+    <p>HYDRATE Sovereignty was built from the inside out — by someone who survived military indoctrination, religious conditioning, and addiction, and who refused to accept that shame was a healing tool.</p>
+    <p>For a hundred years, recovery programs have operated on the premise that you are broken, powerless, and in need of surrender to something outside yourself. This program begins with a different premise entirely: your nervous system adapted to survive an environment that failed you. Those adaptations made sense. And they can change.</p>
+    <p>This is not a softer version of the twelve steps. It is a complete rewrite — grounded in polyvagal theory, neuroplasticity, somatic awareness, and the radical idea that sovereignty over your own nervous system is not only possible, it is your birthright.</p>
+    <p>The program is for anyone whose nervous system needs regulation — recovery groups, trauma survivors, those healing from religious or institutional indoctrination, or anyone who has simply been running on two percent for too long.</p>
+    <div style="margin-top:1rem;">
+      <a href="index.html#connect" class="btn-primary">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">H.Y.D.R.A.T.E. Sovereignty™</span>
+  <p>© 2025 HYDRATE Sovereignty™ &nbsp;·&nbsp; <a href="index.html">Home</a></p>
+  <p style="margin-top:.8rem;font-style:italic;opacity:.55;">Stay Hydrated.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>System Re-Write · H.Y.D.R.A.T.E. Sovereignty™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0;-webkit-text-size-adjust:100%;}
+:root{--navy:#2c4a6e;--navy-deep:#0f1e2e;--sage:#7a9e8e;--sage-light:#a8c4b8;--cream:#f5efe0;--warm-white:#faf8f5;--gold:#c9a96e;--teal:#3a8a7e;--text-dark:#1a2533;--text-mid:#5a6a7a;--text-light:#8a9aaa;}
+html,body{height:100%;overscroll-behavior:none;}
+body{font-family:"Jost",sans-serif;font-weight:300;background:var(--warm-white);color:var(--text-dark);padding-bottom:70px;}
+.hdr{background:var(--navy-deep);display:flex;align-items:flex-end;justify-content:space-between;padding:14px 16px;gap:10px;}
+.hdr-left{flex:1;min-width:0;}
+.hdr-right{flex-shrink:0;width:120px;}
+.hdr-logo-img{width:120px;height:auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4));}
+.hdr-title{font-family:"Great Vibes",cursive;font-size:22px;color:var(--cream);line-height:1.2;margin-bottom:3px;}
+.hdr-sub{font-size:.55rem;letter-spacing:.28em;text-transform:uppercase;color:var(--sage-light);margin-bottom:5px;}
+.hdr-creed{font-family:"Jost",sans-serif;font-weight:300;font-size:11px;color:var(--sage-light);opacity:.9;}
+.hdr-nav-link{display:inline-block;margin-top:6px;font-size:10px;letter-spacing:.08em;color:rgba(168,196,184,.6);text-decoration:none;}
+.hdr-nav-link:hover{color:var(--sage-light);text-decoration:underline;}
+
+.auth-gate{position:fixed;inset:0;z-index:9000;background:var(--navy-deep);display:flex;align-items:center;justify-content:center;padding:20px;}
+.auth-gate.hidden{display:none;}
+.auth-box{background:rgba(255,255,255,.04);border:1px solid rgba(122,158,142,.25);border-radius:8px;padding:32px 28px;max-width:340px;width:100%;}
+.auth-title{font-family:"Jost",sans-serif;font-weight:400;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);text-align:center;margin-bottom:2px;}
+.auth-title .auth-cursive{font-family:"Great Vibes",cursive;font-size:24px;letter-spacing:0;text-transform:none;color:var(--sage-light);display:inline-block;margin-left:4px;}
+.auth-sub{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-light);text-align:center;margin-bottom:22px;opacity:.7;}
+.auth-tabs{display:flex;gap:6px;margin-bottom:18px;}
+.auth-tab{flex:1;background:transparent;border:1px solid rgba(122,158,142,.3);color:var(--sage-light);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px;border-radius:4px;cursor:pointer;}
+.auth-tab.active{background:var(--sage);color:var(--navy-deep);border-color:var(--sage);font-weight:600;}
+.auth-field{margin-bottom:12px;}
+.auth-field input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(122,158,142,.25);border-radius:4px;padding:10px 12px;color:var(--cream);font-family:"Jost",sans-serif;font-size:14px;}
+.auth-field input:focus{outline:none;border-color:var(--sage);}
+.auth-submit{width:100%;background:var(--sage);color:var(--navy-deep);border:none;border-radius:4px;padding:11px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;cursor:pointer;margin-top:6px;}
+.auth-submit:disabled{opacity:.5;cursor:not-allowed;}
+.auth-error{color:#e08a8a;font-size:12px;margin-top:10px;text-align:center;min-height:14px;}
+.auth-logout{position:fixed;top:10px;left:10px;z-index:400;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:rgba(168,196,184,.6);background:none;border:none;cursor:pointer;text-decoration:underline;}
+.profile-strip{background:rgba(15,30,46,.6);border-bottom:.5px solid rgba(255,255,255,.07);padding:8px 14px;}
+.profile-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+.profile-day{font-size:11px;color:var(--cream);}
+.profile-streak{font-size:11px;color:var(--sage-light);}
+.profile-bar-wrap{height:2px;background:rgba(255,255,255,.1);border-radius:1px;}
+.profile-bar-fill{height:2px;background:var(--sage);border-radius:1px;transition:width .6s;width:0%;}
+.profile-gap{font-size:10px;color:var(--gold);margin-top:4px;display:none;}
+.ctrls{display:flex;gap:6px;padding:9px 12px;background:var(--navy-deep);border-top:1px solid rgba(255,255,255,.07);flex-wrap:wrap;}
+.btn{flex:1;min-width:60px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:7px 6px;font-size:11px;font-family:"Jost",sans-serif;font-weight:300;color:var(--cream);cursor:pointer;text-align:center;letter-spacing:.05em;transition:all .2s;touch-action:manipulation;}
+.btn:hover{background:rgba(122,158,142,.25);border-color:var(--sage);}
+.btn.on{background:rgba(122,158,142,.28);border-color:var(--sage);color:var(--sage-light);}
+.filter-wrap{width:100%;}
+.filter-wrap input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:7px 11px;font-size:13px;font-family:"Jost",sans-serif;color:var(--cream);outline:none;}
+.filter-wrap input::placeholder{color:rgba(255,255,255,.28);}
+.instruct{background:rgba(122,158,142,.08);border-left:2px solid var(--sage);padding:10px 14px;}
+.instruct p{font-size:11.5px;color:var(--text-mid);line-height:1.65;font-style:italic;}
+.sel-col{background:var(--navy-deep);border-bottom:1px solid rgba(255,255,255,.08);padding:10px 14px;min-height:48px;}
+.sel-col-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;}
+.sel-col-title{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-light);}
+.sel-col-count{font-size:10px;color:rgba(245,239,224,.45);}
+.sel-list{display:flex;flex-wrap:wrap;gap:4px;}
+.sel-section-lbl{width:100%;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:4px;}
+.sel-section-lbl:first-child{margin-top:0;}
+.sel-item{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:12px;font-size:11.5px;background:rgba(122,158,142,.15);border:1px solid rgba(122,158,142,.25);color:var(--sage-light);}
+.sel-item.banger{background:rgba(201,169,110,.15);border-color:rgba(201,169,110,.3);color:var(--gold);}
+.sel-item .sel-letter{font-size:8px;opacity:.5;}
+.sel-empty{font-size:11px;font-style:italic;color:rgba(255,255,255,.22);}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px;}
+.card{background:white;border-radius:9px;padding:10px;position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(44,74,110,.07);}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;}
+.cltr{font-size:.55rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);}
+.reshuffle{background:none;border:none;color:var(--text-light);cursor:pointer;font-size:12px;padding:2px 4px;line-height:1;touch-action:manipulation;}
+.chint{font-family:"Great Vibes",cursive;font-size:11px;color:var(--text-light);margin-bottom:5px;}
+.wm{position:absolute;bottom:-8px;right:1px;font-family:"Great Vibes",cursive;font-size:56px;line-height:1;color:var(--sage);opacity:.1;pointer-events:none;user-select:none;}
+.alist{list-style:none;display:flex;flex-direction:column;gap:2px;}
+.aitem{font-size:12px;color:var(--text-dark);padding:4px 4px 4px 16px;position:relative;line-height:1.25;cursor:pointer;border-radius:4px;transition:background .1s,color .1s;user-select:none;-webkit-user-select:none;touch-action:manipulation;min-height:28px;display:flex;align-items:center;}
+.aitem::before{content:"\00B7";position:absolute;left:4px;color:var(--sage);font-size:14px;}
+.aitem:active{opacity:.7;}
+.aitem.glossary{color:var(--teal);}
+.aitem.sel-those{color:var(--sage);font-weight:400;background:rgba(122,158,142,.12);}
+.aitem.sel-those::before{content:"\2713";color:var(--sage);font-size:11px;}
+.aitem.sel-banger{color:var(--gold);font-weight:500;background:rgba(201,169,110,.12);}
+.aitem.sel-banger::before{content:"\2605";color:var(--gold);font-size:11px;}
+.tip-box{position:fixed;z-index:9999;background:var(--navy-deep);color:var(--cream);font-size:12px;font-family:"Jost",sans-serif;font-weight:300;line-height:1.55;padding:9px 12px;border-radius:8px;max-width:220px;box-shadow:0 4px 20px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .15s;}
+.tip-box.show{opacity:1;}
+.tip-g{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-light);margin-bottom:3px;}
+.selbar{position:fixed;bottom:0;left:0;right:0;z-index:500;background:var(--navy-deep);display:none;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid rgba(255,255,255,.12);}
+.selbar-info{font-size:11px;color:rgba(245,239,224,.65);}
+.selbar-count{font-size:14px;font-weight:500;color:var(--cream);display:block;}
+.selbar-need{font-size:10px;color:var(--sage-light);}
+.cal-btn{flex-shrink:0;background:rgba(122,158,142,.15);border:1px solid rgba(122,158,142,.3);color:rgba(168,196,184,.4);font-family:"Jost",sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:9px 13px;border-radius:6px;cursor:not-allowed;transition:all .3s;white-space:nowrap;}
+.cal-btn.ready{background:var(--sage);border-color:var(--sage);color:white;cursor:pointer;}
+.cal-modal{position:fixed;inset:0;z-index:1000;background:rgba(15,30,46,.97);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px 12px 90px;-webkit-overflow-scrolling:touch;}
+.cal-inner{background:var(--warm-white);border-radius:14px;max-width:500px;width:100%;overflow:hidden;}
+.cal-hdr{background:var(--navy-deep);padding:22px 18px;text-align:center;}
+.cal-day-label{font-family:"Great Vibes",cursive;font-size:32px;color:var(--cream);margin-bottom:3px;}
+.cal-day-num{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-light);}
+.cal-body{padding:20px 18px;}
+.cal-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px;}
+.cal-chip{background:rgba(122,158,142,.12);color:var(--sage);font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid rgba(122,158,142,.25);}
+.cal-chip.banger{background:rgba(201,169,110,.12);color:var(--gold);border-color:rgba(201,169,110,.3);}
+.cal-reflection{font-size:14px;font-style:italic;color:var(--text-dark);line-height:1.9;margin-bottom:20px;}
+.cal-action-box{background:var(--cream);border-left:3px solid var(--sage);padding:12px 14px;margin-bottom:16px;border-radius:0 6px 6px 0;}
+.cal-action-lbl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);margin-bottom:5px;}
+.cal-action{font-size:13px;color:var(--navy);line-height:1.65;}
+.cal-mala{font-size:12px;font-style:italic;color:var(--text-light);text-align:center;margin-bottom:20px;}
+.cal-unlock{background:var(--navy-deep);color:var(--cream);padding:16px;border-radius:8px;margin-bottom:16px;}
+.cal-unlock-lbl{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-light);margin-bottom:8px;}
+.cal-unlock p{font-size:13px;font-style:italic;line-height:1.85;color:rgba(245,239,224,.85);}
+.cal-q{margin-top:12px;}
+.cal-q p{font-size:11px;color:var(--sage-light);margin-bottom:6px;}
+.cal-q textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:9px;color:var(--cream);font-size:13px;font-family:"Jost",sans-serif;resize:vertical;outline:none;min-height:64px;}
+.cal-q button{margin-top:7px;background:var(--sage);border:none;color:white;padding:7px 14px;border-radius:4px;font-size:12px;cursor:pointer;}
+.heat-section{margin-bottom:18px;}
+.heat-lbl{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-light);margin-bottom:7px;}
+.heat-row{display:flex;gap:3px;flex-wrap:wrap;}
+.heat-cell{width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:var(--sage);color:white;font-size:9px;font-weight:500;border-radius:4px;}
+.cal-close-btn{width:100%;background:var(--navy);color:var(--cream);border:none;padding:14px;font-family:"Jost",sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;}
+.cal-loading{text-align:center;padding:44px 18px;}
+.cal-loading p{font-style:italic;color:var(--text-mid);margin-top:14px;font-size:13px;}
+.cal-spinner{width:34px;height:34px;border:2px solid var(--sage);border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cal-err{padding:28px 18px;text-align:center;color:var(--text-mid);font-style:italic;}
+.ftr{text-align:center;padding:18px 14px 28px;border-top:1px solid rgba(44,74,110,.09);}
+.ftr-tag{font-family:"Great Vibes",cursive;font-size:18px;color:var(--navy);margin-bottom:4px;}
+.ftr-credit{font-size:.6rem;letter-spacing:.1em;color:var(--text-light);}
+.ftr-block{text-transform:uppercase;letter-spacing:.12em;font-family:"Jost",sans-serif;font-weight:400;}
+.ftr-cursive{font-family:"Great Vibes",cursive;font-size:1rem;letter-spacing:0;text-transform:none;vertical-align:middle;}
+.pond-audio-control{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:600;display:none;flex-direction:column;align-items:center;gap:4px;background:var(--navy-deep);border:1px solid rgba(122,158,142,.3);border-radius:20px;padding:10px 7px;box-shadow:0 4px 16px rgba(0,0,0,.25);}
+.pond-audio-control.show{display:flex;}
+.pond-audio-btn{width:34px;height:34px;border-radius:50%;background:rgba(122,158,142,.18);border:1px solid var(--sage);color:var(--sage-light);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;touch-action:manipulation;}
+.pond-audio-btn:hover{background:rgba(122,158,142,.32);}
+.pond-audio-label{writing-mode:vertical-rl;font-family:"Great Vibes",cursive;font-size:13px;color:var(--sage-light);letter-spacing:.05em;opacity:.85;}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="auth-gate hidden" id="authGate">
+  <div class="auth-box">
+    <div class="auth-title">H.Y.D.R.A.T.E.<span class="auth-cursive">Sovereignty™</span></div>
+    <div class="auth-sub">System Re-Write</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabSignIn" onclick="setAuthTab('signin')">Sign In</button>
+      <button class="auth-tab" id="tabSignUp" onclick="setAuthTab('signup')">Create Account</button>
+    </div>
+    <div class="auth-field"><input type="email" id="authEmail" placeholder="Email" autocomplete="email" /></div>
+    <div class="auth-field"><input type="password" id="authPassword" placeholder="Password" autocomplete="current-password" /></div>
+    <button class="auth-submit" id="authSubmitBtn" onclick="submitAuth()">Sign In</button>
+    <div class="auth-error" id="authError"></div>
+  </div>
+</div>
+<button class="auth-logout" id="logoutBtn" style="display:none;" onclick="doSignOut()">Log out</button>
+<audio id="pondAudio" preload="auto">
+  <source src="The%20Pond.mp3" type="audio/mpeg" />
+</audio>
+<div class="pond-audio-control" id="pondAudioControl">
+  <span class="pond-audio-label">The Pond</span>
+  <button class="pond-audio-btn" id="pondAudioBtn" onclick="togglePondAudio()" aria-label="Pause The Pond">⏸</button>
+</div>
+<div class="hdr">
+  <div class="hdr-left">
+    <div class="hdr-title">A to Y — You’re an Asset</div>
+    <div class="hdr-sub">No Z · This list does not sleep or end</div>
+    <div class="hdr-creed">We H.Y.D.R.A.T.E. and we Mylenate.</div>
+    <a href="index.html" class="hdr-nav-link">&larr; H.Y.D.R.A.T.E. Sovereignty</a>
+  </div>
+  <div class="hdr-right">
+    <a href="index.html">
+    <img class="hdr-logo-img" src="logo.png" alt="H.Y.D.R.A.T.E. Sovereignty" />
+    </a>
+  </div>
+</div>
+<div class="profile-strip">
+  <div class="profile-row">
+    <span class="profile-day" id="pdaynum">Day 1 of 70</span>
+    <span class="profile-streak" id="pstreak"></span>
+  </div>
+  <div class="profile-bar-wrap"><div class="profile-bar-fill" id="pbar"></div></div>
+  <div class="profile-gap" id="pgap"></div>
+</div>
+<div class="ctrls">
+  <button class="btn" id="bShuf" onclick="doShuffle()">↻ Shuffle</button>
+  <button class="btn" id="bFilt" onclick="toggleFilter()">Filter</button>
+  <button class="btn" id="bFull" onclick="toggleFull()">Full list</button>
+  <button class="btn" id="bXZ" onclick="toggleXZ()">+ X &amp; Z</button>
+  <div class="filter-wrap" id="fWrap" style="display:none">
+    <input id="fInput" type="text" placeholder="Search…" oninput="renderGrid()">
+  </div>
+</div>
+<div class="instruct">
+  <p>Tap once to select (T.H.O.S.E.). Double-tap for a banger ★. Your list builds above. Write bangers first.</p>
+</div>
+<div class="sel-col" id="selColWrap">
+  <div class="sel-col-hdr">
+    <span class="sel-col-title">Today’s List</span>
+    <span class="sel-col-count" id="selColCount"></span>
+  </div>
+  <div class="sel-list" id="selList"><div class="sel-empty">Tap words below to build your list</div></div>
+</div>
+<div class="tip-box" id="tipBox"></div>
+<div class="grid" id="grid"></div>
+<div class="selbar" id="selbar">
+  <div class="selbar-info">
+    <span class="selbar-count"><span id="selcount">0</span> selected</span>
+    <span class="selbar-need" id="selneed">need 12 to calibrate</span>
+    <span class="selbar-need" id="pondStatus" style="display:none;"></span>
+  </div>
+  <button class="cal-btn" id="calBtn" onclick="goToPond()">Enter the POND</button>
+</div>
+<div class="ftr">
+  <div class="ftr-tag">We’re smilin’ because we’re Myelin’</div>
+  <div class="ftr-credit">System Re-Write · <span class="ftr-block">H.Y.D.R.A.T.E.</span><span class="ftr-cursive"> Sovereignty™</span></div>
+  <a href="index.html" class="hdr-nav-link" style="margin-top:12px;">&larr; Back to H.Y.D.R.A.T.E. Sovereignty</a>
+</div>
+<script>
+var DB = {
+  A:[
+    {t:"Astute",d:"Sharp internal awareness — noticing what's happening before it becomes a problem",g:false},
+    {t:"Authentic",d:"Operating without the filter of survival mode — this is your actual self",g:false},
+    {t:"Adaptive",d:"The capacity to move through change without the system fracturing",g:false},
+    {t:"Aware",d:"Fully conscious of what's happening inside and around you",g:false},
+    {t:"Agile",d:"Mental and physical fluidity between neural patterns — smooth transitions",g:false},
+    {t:"Anchor",d:"A stabilizing center that stays secure regardless of what's happening outside",g:false},
+    {t:"Accountable",d:"Claiming full ownership of your pacing and progress — not blame, ownership",g:false},
+    {t:"Autonomous",d:"Self-governing, free from trauma-induced external dependence",g:false},
+    {t:"Assertive",d:"Communicating boundaries without shifting into panic or defense",g:false},
+    {t:"Aurora",d:"The light that appears after the longest dark — it always comes",g:false},
+    {t:"Alive",d:"Present, breathing, here — the baseline that is enough",g:false},
+    {t:"Acorn",d:"Small beginning, enormous potential already encoded inside",g:false},
+    {t:"Attunement",d:"The capacity to read and respond to your own internal signals",g:false},
+    {t:"Allowing",d:"Not forcing — the nervous system opens at its own pace",g:false},
+    {t:"Alright",d:"Not perfect, not broken — alright is the honest middle",g:false},
+    {t:"At rest in my body",d:"Safety located inside, not outside",g:false},
+    {t:"Awake and unhurried",d:"Fully present without the urgency of threat",g:false},
+    {t:"Abundant",d:"More than enough — the scarcity story is not the only story",g:false},
+    {t:"Alight",d:"Lit from within — not performance, generation",g:false},
+    {t:"Already enough",d:"The destination you've been looking for is your current address",g:false},
+    {t:"Athena",d:"Goddess of wisdom and strategic calm — action from clarity, not fear",g:false},
+    {t:"Arjuna",d:"The warrior who had to overcome self-doubt before the real work could begin",g:false},
+    {t:"Amelia Earhart",d:"First mover, no map required — went anyway",g:false},
+    {t:"Alexithymia",d:"A protective dampening that restricts emotional identification — treated here as a temporary shield, not a permanent deficit",g:true},
+    {t:"Alignment",d:"The optimized state where hemispheres, posture, and intention operate symmetrically",g:true},
+    {t:"Ambidextrous",d:"Dual activation of both sides — physically demanding cross-hemispheric dialogue",g:true},
+    {t:"Axon",d:"The neural highway carrying electrical signals — what myelination protects and strengthens",g:true},
+    {t:"Afference",d:"Inbound sensory signals traveling from body to brain — delivering the safety signal",g:true},
+    {t:"Ambient",d:"Simply observing the immediate sensory space without needing to change it",g:false},
+    {t:"Arc",d:"A smooth continuous curve — the shape of effortless movement",g:false},
+    {t:"Apparatus",d:"The body and nervous system viewed objectively — a beautiful machine doing its job",g:false},
+    {t:"Alloy",d:"Love and logic fused into something stronger than either alone",g:false},
+    {t:"An Infant's Pace",d:"The law of neuroplasticity — foundations cannot be rushed, they must be laid step by step",g:false},
+    {t:"An Inch Closer",d:"The porch metaphor — safety approached gradually, never forced",g:false},
+    {t:"Always Arriving",d:"Releasing destination anxiety, focusing on landing in the present moment",g:false},
+    {t:"As Within So Without",d:"The clean lines on the page mirror the integration occurring within neural tracts",g:false},
+    {t:"Accepting",d:"Open to what is, without needing it to be different first",g:false},
+    {t:"Admirable",d:"Worthy of genuine respect — not because you're perfect, but because you're real",g:false},
+    {t:"Affectionate",d:"Warm toward yourself and others without the armor on",g:false},
+    {t:"Alert",d:"Awake to the moment without being alarmed by it",g:false},
+    {t:"Appreciative",d:"Actually feeling gratitude — not performing it, feeling it",g:false},
+    {t:"Ardent",d:"Deeply committed, not just going through the motions",g:false},
+    {t:"Articulate",d:"Your voice has weight and it has worth",g:false},
+    {t:"Assured",d:"Quietly certain — not loud, not performative, just grounded",g:false},
+    {t:"Attentive",d:"Present enough to actually notice what's happening",g:false},
+    {t:"Audacious",d:"Bold enough to try without waiting for permission",g:false},
+    {t:"Adept",d:"Skilled through practice — earned, not borrowed",g:false},
+    {t:"Altruistic",d:"Giving without keeping score",g:false},
+    {t:"Amicable",d:"Easy to be with, warm in presence",g:false},
+    {t:"Ample",d:"More than enough inside you for what this moment requires",g:false},
+    {t:"Active",d:"In motion, engaged — not frozen",g:false},
+    {t:"Amiable",d:"Friendly without performance, approachable without effort",g:false},
+    {t:"Adventurous",d:"Willing to go somewhere you haven't been before",g:false},
+    {t:"Astounding",d:"More remarkable than you currently believe",g:false},
+    {t:"Arresting",d:"Your presence actually stops people — in the best way",g:false},
+    {t:"Appealing",d:"Drawing others in simply by being real",g:false},
+    {t:"Able",d:"Equal to what's in front of you — competence without needing to prove it first",g:false},
+    {t:"Austere",d:"Unadorned and disciplined — nothing extra, nothing wasted",g:false},
+    {t:"Affable",d:"Easy to be around — warmth that doesn't require effort to access",g:false},
+    {t:"Awake",d:"Fully present to what's actually happening, not running on autopilot",g:false},
+    {t:"Analytical",d:"Breaking a problem into its real parts before reacting to it",g:false},
+    {t:"Approachable",d:"Easy for others to come to — no wall up by default",g:false},
+    {t:"Apt",d:"Fitting the moment precisely — the right response, not just a response",g:false},
+    {t:"Artful",d:"Skillful in a way that looks effortless because the skill is real",g:false},
+    {t:"Attuned",d:"Reading the room, the body, or the moment accurately",g:false},
+    {t:"Armor",d:"Not for hiding — for making it safe enough to stay in the fight",g:false},
+    {t:"Arrow",d:"Single direction, real force — nothing wasted on doubt mid-flight",g:false},
+    {t:"Awl",d:"A small, exact tool for making the first hole that everything else follows through",g:false},
+    {t:"Aqueduct",d:"Built to carry what's necessary over distance, invisible until you need it",g:false},
+    {t:"Album",d:"A collected record — proof the moments happened, kept on purpose",g:false},
+    {t:"Ant",d:"Small alone, and still capable of moving many times its own weight",g:false},
+    {t:"Albatross",d:"Can glide for hours without a single wingbeat, reading the wind instead of fighting it",g:false},
+    {t:"Antelope",d:"Built for sustained speed, not just a single burst",g:false},
+    {t:"Alligator",d:"Patient almost to stillness, then decisive the instant it matters",g:false},
+    {t:"Atlas",d:"Condemned to hold up the sky — carrying immense weight without setting it down",g:false},
+    {t:"Ariadne",d:"Gave Theseus the thread that let him find his way back out of the labyrinth",g:false},
+    {t:"Achilles",d:"Nearly invulnerable, undone by the one place he never armored",g:false},
+    {t:"Anne of Green Gables",d:"Relentlessly imaginative in a world that kept asking her to be smaller",g:false},
+    {t:"Anne Frank",d:"Kept writing her actual thoughts down even while hidden and afraid",g:false},
+    {t:"Atticus Finch",d:"Defended what was right knowing the town would turn on him for it",g:false},
+    {t:"Ada Lovelace",d:"Wrote the first published computer algorithm for a machine that didn't exist yet",g:false},
+    {t:"Audre Lorde",d:"Wrote and spoke from the exact intersections she was told to be quiet about",g:false},
+    {t:"\"Actions speak louder than words.\"",d:"What you actually do carries more weight than what you say you'll do",g:false},
+    {t:"\"Ask and you shall receive.\"",d:"Naming what you need is often the first real step toward getting it",g:false},
+    {t:"\"A stitch in time saves nine.\"",d:"A small fix now prevents a much bigger problem later",g:false},
+    {t:"Adaptation",d:"The nervous system adjusting its baseline in response to repeated conditions",g:true},
+    {t:"Adrenaline",d:"The hormone that fuels the body's fast, short-term fight-or-flight response",g:true},
+    {t:"Autonomic nervous system",d:"The part of the nervous system running heart rate, digestion, and stress response without conscious control",g:true},
+    {t:"Amygdala",d:"The brain's threat-detection center, quick to fire and slow to fully stand down",g:true},
+    {t:"Antler",d:"sheds and regrows yearly without damage. Renewal after loss",g:false},
+    {t:"Ash",d:"what remains after fire, and what enriches soil after. Aftermath as fertile ground",g:false},
+    {t:"Aquifer",d:"invisible reserve beneath the surface, sustains what grows above even in drought. Hidden depth, quiet supply",g:false},
+    {t:"Amber",d:"tree resin that hardens over time, sometimes preserving something ancient inside it. What hardens with time can also preserve",g:false},
+    {t:"Almanac",d:"a record built year over year, useful precisely because it's been kept. Accumulated knowing",g:false},
+    {t:"Arch",d:"a structure that gets stronger under weight, not weaker. Pressure as reinforcement",g:false},
+    {t:"Axis",d:"the still point everything else turns around. Being the constant, not the spectacle",g:false}
+  
+  ],
+  B:[
+    {t:"Balanced",d:"Equal distribution across both hemispheres and physical axes",g:false},
+    {t:"Bold",d:"Claiming territory without collapsing into hyper-vigilance or hesitation",g:false},
+    {t:"Brave",d:"Leaning into unfamiliar somatic landscapes while maintaining conscious control",g:false},
+    {t:"Brilliant",d:"Cognitive clarity that shines when hemispheric interference is reduced",g:false},
+    {t:"Buoyant",d:"The structural capacity to float above emotional currents without sinking",g:false},
+    {t:"Built",d:"Sturdy internal framework designed to process stress without compromise",g:false},
+    {t:"Boundless",d:"Moving from the lined notebook to the expansive open page",g:false},
+    {t:"Birch",d:"Flexible and upright — bends in wind without losing its form",g:false},
+    {t:"Brook",d:"Small, steady, always moving forward — the quiet kind of progress",g:false},
+    {t:"Blossom",d:"Opening at exactly the right time, not before",g:false},
+    {t:"Breathing room",d:"Space between stimulus and response — the skill this program builds",g:false},
+    {t:"Being enough",d:"Not performing, not proving — just being",g:false},
+    {t:"Body wisdom",d:"The body knows before the mind catches up — trust the signal",g:false},
+    {t:"Both feet here",d:"Grounded in this moment, this breath, this body",g:false},
+    {t:"Buddha",d:"Non-reactivity as a nervous system state — the middle path between extremes",g:false},
+    {t:"Beethoven",d:"Masterwork built through adversity — lost his hearing, kept composing",g:false},
+    {t:"Bear",d:"Protection, strength, and the absolute right to rest",g:false},
+    {t:"Becoming whole",d:"Integration is not a destination — it's a direction",g:false},
+    {t:"Blooming",d:"The body opening when conditions are right",g:false},
+    {t:"Both hemispheres online",d:"The goal state — left and right working as one coherent system",g:false},
+    {t:"Bilateral Integration",d:"Coordinated communication between left and right hemispheres — forcing the brain to operate as one unit",g:true},
+    {t:"Braiding",d:"The neurological intertwining of hemispheric outputs via the corpus callosum",g:true},
+    {t:"Biofeedback",d:"Listening to bodily responses to modulate performance and prevent overload",g:true},
+    {t:"Breath",d:"The immediate bridge to autonomic regulation — always available, requires nothing",g:false},
+    {t:"Beacon",d:"A fixed point of light used to orient spatial awareness during complex balance movements",g:false},
+    {t:"Backdrop",d:"The vast quiet space behind active thoughts — noticing the room itself",g:false},
+    {t:"Baseline",d:"The neutral ground state before any task or stressor — what we return to",g:false},
+    {t:"The Boundary-Setter",d:"Guards the internal gold — decides when the vault opens or closes",g:false},
+    {t:"The Bridge-Builder",d:"Weaving the fibers of the corpus callosum — connecting logic with emotion",g:false},
+    {t:"The Blacksmith",d:"Patient, disciplined — forging new pathways through daily repetitive practice",g:false},
+    {t:"Braiding the Bridge",d:"Blending left-hemisphere tracking with right-hemisphere sensory context",g:false},
+    {t:"Built to Last",d:"Your internal foundation is solid, secure, and impervious to external dysregulation",g:false},
+    {t:"Back Straight Feet Flat",d:"The non-negotiable posture rule — the nervous system memorizes safety, not distortion",g:false},
+    {t:"Breaking the Pattern",d:"Intercepting a reflexive loop through pause, movement, or reset",g:false},
+    {t:"Body Truth",d:"The direct message from physiology over the stories the mind constructs",g:false},
+    {t:"Beautiful",d:"The whole self — including the parts that survived",g:false},
+    {t:"Benevolent",d:"Genuinely wishing good things for yourself and others",g:false},
+    {t:"Bighearted",d:"Room in there for a lot more than you give yourself credit for",g:false},
+    {t:"Bright",d:"Not just intelligence — the quality of light you carry into a room",g:false},
+    {t:"Boundaried",d:"Clear about what's yours and what isn't — this is strength",g:false},
+    {t:"Breathtaking",d:"Your presence actually moves people — in the best way",g:false},
+    {t:"Brisk",d:"Moving, energized, awake to the moment",g:false},
+    {t:"Broad",d:"Wider perspective than the narrow emergency view allows",g:false},
+    {t:"Beneficent",d:"Actively doing good — not just intending to",g:false},
+    {t:"Blissful",d:"The nervous system experiencing what it was designed to feel",g:false},
+    {t:"Broadminded",d:"Thinking past the first reaction — there's always more to see",g:false},
+    {t:"Benign",d:"Safe to be around, especially for yourself",g:false},
+    {t:"Blazing",d:"Lit up and moving — the regulated nervous system at full capacity",g:false},
+    {t:"Bonded",d:"Connected at the level that actually matters",g:false},
+    {t:"Blossoming",d:"Not finished opening yet — and that's the point",g:false},
+    {t:"Blunt",d:"Saying the true thing without padding it first",g:false},
+    {t:"Broad-minded",d:"Able to hold a view different from your own without threat",g:false},
+    {t:"Businesslike",d:"Getting to the point efficiently, without unnecessary drama",g:false},
+    {t:"Blameless",d:"Free of the impulse to find fault — including in yourself",g:false},
+    {t:"Bracing",d:"Sharp and clarifying, like cold air — wakes you up rather than wearing you down",g:false},
+    {t:"Brawny",d:"Physically capable — strength that's actually there, not performed",g:false},
+    {t:"Breathing",d:"Simply, literally still doing the one thing that keeps everything else possible",g:false},
+    {t:"Bustling",d:"Full of purposeful motion, not chaos",g:false},
+    {t:"Bendable",d:"Able to give under pressure without snapping",g:false},
+    {t:"Beneficial",d:"Actually useful to the people around you, not just well-intentioned",g:false},
+    {t:"Buoyed",d:"Lifted, carried a little — not doing it entirely alone",g:false},
+    {t:"Backbone",d:"The structure that lets everything else stand upright",g:false},
+    {t:"Bell",d:"Announces without apologizing for the sound it makes",g:false},
+    {t:"Blueprint",d:"The plan drawn before the building, so the building doesn't have to guess",g:false},
+    {t:"Book",d:"Held knowledge, waiting to be opened again whenever it's needed",g:false},
+    {t:"Bow",d:"Stores tension on purpose, then releases it precisely",g:false},
+    {t:"Bee",d:"Works for something larger than itself and still gets to keep some of the honey",g:false},
+    {t:"Butterfly",d:"Proof that total transformation is a normal, survivable process",g:false},
+    {t:"Bison",d:"Walks into the storm instead of running from it, because that gets through it faster",g:false},
+    {t:"Bat",d:"Navigates a world it can't fully see, using senses most creatures don't bother developing",g:false},
+    {t:"Beowulf",d:"Answered the call to fight the monster no one else would face",g:false},
+    {t:"Boudica",d:"Led an uprising after being wronged, refusing to just absorb it",g:false},
+    {t:"Booker T. Washington",d:"Built an institution from nothing, focused on practical, lasting progress",g:false},
+    {t:"Betty Friedan",d:"Named a problem millions of women felt but had no language for yet",g:false},
+    {t:"Billie Holiday",d:"Sang the hardest truths in a voice that made people actually listen",g:false},
+    {t:"\"Bend, don't break.\"",d:"Flexibility under pressure beats rigid resistance that eventually snaps",g:false},
+    {t:"\"Better late than never.\"",d:"Delayed progress still counts as progress",g:false},
+    {t:"\"Bloom where you're planted.\"",d:"Make the most of the situation you're actually in, not the one you wish for",g:false},
+    {t:"Boundary",d:"A defined limit that protects your capacity, not a wall that shuts others out",g:true},
+    {t:"Breath work",d:"Deliberate breathing patterns used to shift the nervous system's state on purpose",g:true},
+    {t:"Balance (nervous system)",d:"The state where activation and calm are both available, neither locked on",g:true},
+    {t:"Bark",d:"protects everything living underneath, thickens with age and exposure. Toughness grown from weathering",g:false},
+    {t:"Bamboo",d:"bends nearly to the ground and doesn't snap; strongest-per-weight material on earth. Flexible and unbreakable aren't opposites",g:false},
+    {t:"Bedrock",d:"the solid layer underneath everything else, rarely seen, always load-bearing. What holds without being visible",g:false},
+    {t:"Barnacle",d:"attaches to something in motion and survives conditions that would kill something unattached. Adaptation through commitment",g:false},
+    {t:"Bridge",d:"exists to connect two things that couldn't otherwise touch; holds weight it doesn't keep for itself. Purpose in connection",g:false},
+    {t:"Bone",d:"breaks, then heals back stronger at the fracture point. Repair that exceeds the original",g:false},
+    {t:"Burl",d:"a tree's response to injury or stress, often the most prized, most beautifully grained wood. Damage that becomes the most valuable part",g:false},
+    {t:"Basalt",d:"cooled lava; once destructive, now among the most stable rock on earth. What was once chaos, now foundation",g:false}
+  
+  ],
+  C:[
+    {t:"Centered",d:"Permanently anchored along the center line — immovable from your core axis",g:false},
+    {t:"Consistent",d:"Stable, rhythmic, dependable actions that reinforce neural tracking over time",g:false},
+    {t:"Collected",d:"Pulling fragmented attention back into one contained unified state",g:false},
+    {t:"Cohesive",d:"Mental and somatic functioning without friction or internal division",g:false},
+    {t:"Capable",d:"Quiet awareness of foundational strength — no defensive over-compensation needed",g:false},
+    {t:"Clear",d:"Uncluttered internal space, clean transmission lines, zero static",g:false},
+    {t:"Commanding",d:"Absolute authority over your territory, your pacing, your boundaries",g:false},
+    {t:"Cedar",d:"Ancient, grounded, aromatic — the tree that has outlasted everything around it",g:false},
+    {t:"Creek",d:"Steady, finds its way around every obstacle — quiet persistence",g:false},
+    {t:"Canopy",d:"Shelter from above — something larger holding space for you",g:false},
+    {t:"Clouds passing",d:"A reminder that nothing is permanent — not the storm, not the state",g:false},
+    {t:"Coming home to myself",d:"The nervous system returning to its own address",g:false},
+    {t:"Curiosity over judgment",d:"The stance that makes learning possible — no shame required",g:false},
+    {t:"Complete as I am",d:"Not a project to be finished — already whole",g:false},
+    {t:"Carl Jung",d:"Integration of what was hidden — making peace with the shadow self",g:false},
+    {t:"Confucius",d:"Wisdom built through daily practice, not single revelation",g:false},
+    {t:"Crystalline",d:"Clear, structured, with nothing hidden and nothing extra",g:false},
+    {t:"Charged",d:"Ready — the system primed and prepared for execution",g:false},
+    {t:"Corpus Callosum",d:"The thick band of nerve fibers bridging left and right hemispheres — the primary physical bridge being reinforced",g:true},
+    {t:"Cross-Lateral Coordination",d:"Movements crossing the body's midline — forcing both hemispheres to communicate",g:true},
+    {t:"Cerebellum",d:"The structural base managing balance, motor control, posture, and spatial movement",g:true},
+    {t:"Contralateral",d:"Relating to the opposite side — right hand practice activates left hemisphere",g:true},
+    {t:"Central Nervous System",d:"The brain and spinal cord — the master electrical grid being deliberately recalibrated",g:true},
+    {t:"Cortex",d:"The outer neural layer processing high-level logic and intentional command",g:true},
+    {t:"Cadence",d:"The pure objective rhythm of a repeating movement or breath — tracking a consistent tempo",g:false},
+    {t:"Current",d:"Steady flow moving through a conduit — not forced, just moving",g:false},
+    {t:"Conduit",d:"The channel through which signals pass cleanly without restriction",g:false},
+    {t:"Calibrate",d:"Precise adjustment against a known standard — ensuring true readings",g:false},
+    {t:"Core",d:"The unmoving origin point — everything else rotates around it",g:false},
+    {t:"The Cartographer",d:"Maps the terrain of internal sensations — traces exactly where boundaries reside",g:false},
+    {t:"The Conductor",d:"Regulates flow, velocity, and timing — ensures the system never hits overload",g:false},
+    {t:"Clearing the Funnel",d:"Pausing when processing capacity bottlenecks — the mandatory reset",g:false},
+    {t:"Crossing the Grid",d:"Breaking restrictive mental structures by moving across the body's natural midline",g:false},
+    {t:"Calm Machine Mindset",d:"Viewing somatic flares as a technical fault requiring a routine reset — not a personal failure",g:false},
+    {t:"Calm",d:"Not flat, not shut down — regulated and present",g:false},
+    {t:"Caring",d:"Genuinely invested in the wellbeing of yourself and others",g:false},
+    {t:"Charitable",d:"Generous, especially in how you interpret yourself",g:false},
+    {t:"Cheerful",d:"Not performing happiness — genuinely oriented toward light",g:false},
+    {t:"Clever",d:"Quick, creative, and sharp in the ways that matter",g:false},
+    {t:"Compassionate",d:"Meeting difficulty with warmth rather than judgment",g:false},
+    {t:"Confident",d:"A quiet inner knowing that you have what this moment requires",g:false},
+    {t:"Considerate",d:"Thinking about impact before acting",g:false},
+    {t:"Content",d:"At peace with what is — not settling, settling in",g:false},
+    {t:"Cooperative",d:"Working with, not against",g:false},
+    {t:"Creative",d:"Finding new paths — not locked into the old routes",g:false},
+    {t:"Curious",d:"The single stance that makes all growth possible",g:false},
+    {t:"Captivating",d:"Holding attention simply by being present and real",g:false},
+    {t:"Changeable",d:"Able to be different than you were — this is the whole point",g:false},
+    {t:"Civil",d:"Decent to others and, critically, to yourself",g:false},
+    {t:"Candid",d:"Honest without being harsh — direct without being cruel",g:false},
+    {t:"Cordial",d:"Warm in exchange, open in presence",g:false},
+    {t:"Convivial",d:"Easy to be around — your regulation makes room for others",g:false},
+    {t:"Courageous",d:"Choosing to move forward even when the nervous system says wait",g:false},
+    {t:"Competent",d:"You know more than you think and you're more capable than you feel",g:false},
+    {t:"Careful",d:"Paying attention to consequences before acting, not out of fear but respect",g:false},
+    {t:"Clear-headed",d:"Thinking without the fog of panic or overwhelm",g:false},
+    {t:"Composed",d:"Holding steady on the outside because there's real steadiness underneath",g:false},
+    {t:"Conscientious",d:"Doing it right because it matters, even when no one's checking",g:false},
+    {t:"Constant",d:"The same on a hard day as on an easy one",g:false},
+    {t:"Coherent",d:"Making sense — the pieces of you fit together into one story",g:false},
+    {t:"Crisp",d:"Clear, exact, no mush around the edges",g:false},
+    {t:"Cautious",d:"Weighing risk honestly, not avoiding everything out of fear",g:false},
+    {t:"Capacious",d:"Room enough inside to hold more than you thought you could",g:false},
+    {t:"Circumspect",d:"Looking around before stepping — situational awareness, not paranoia",g:false},
+    {t:"Committed",d:"Still here after the initial motivation wore off",g:false},
+    {t:"Congruent",d:"What you say, feel, and do actually line up",g:false},
+    {t:"Cornerstone",d:"The first block set, the one everything else is measured against",g:false},
+    {t:"Candle",d:"Small light that holds its own against a whole dark room",g:false},
+    {t:"Cathedral",d:"Built slowly, over generations, meant to outlast the builders",g:false},
+    {t:"Chisel",d:"Removes only what doesn't belong, revealing the shape that was already there",g:false},
+    {t:"Cat",d:"Independent by nature, affectionate on its own terms",g:false},
+    {t:"Crow",d:"Solves problems, remembers faces, and doesn't forget who was kind",g:false},
+    {t:"Caterpillar",d:"Doing the unglamorous, necessary work before anyone sees what it becomes",g:false},
+    {t:"Camel",d:"Stores what it needs in advance, built for the long stretch between resources",g:false},
+    {t:"Coyote",d:"Adapts to almost any environment it's dropped into and finds a way to thrive",g:false},
+    {t:"Cassandra",d:"Told the truth accurately and consistently, even though no one believed her",g:false},
+    {t:"Circe",d:"Powerful and self-sufficient on her own island, on her own terms",g:false},
+    {t:"Cleopatra",d:"A skilled political strategist who ruled in her own right, not by accident",g:false},
+    {t:"Charles Darwin",d:"Spent decades gathering evidence before publishing a theory that changed everything",g:false},
+    {t:"Coretta Scott King",d:"Continued the work after the public spotlight was gone",g:false},
+    {t:"Marie Curie",d:"Won Nobel Prizes in two different sciences, in a field that told her she didn't belong",g:false},
+    {t:"Cyrano de Bergerac",d:"Brilliant and eloquent, convinced his worth was conditional on how he looked",g:false},
+    {t:"Christopher Reeve",d:"Became an advocate for spinal cord research after the role that defined his life changed completely",g:false},
+    {t:"\"Cream rises to the top.\"",d:"Genuine quality tends to become visible over time",g:false},
+    {t:"\"Calm seas never made a skilled sailor.\"",d:"Real capability is built by difficulty, not by ease",g:false},
+    {t:"\"Cut from a different cloth.\"",d:"Made differently from the norm, and that's not a flaw",g:false},
+    {t:"Cortisol",d:"The body's primary stress hormone, useful in short bursts, costly when it stays elevated",g:true},
+    {t:"Cognitive reframe",d:"Deliberately choosing a different, equally true interpretation of the same event",g:true},
+    {t:"Consistency",d:"Repeating the same reliable behavior regardless of mood or circumstance",g:true},
+    {t:"Congruence",d:"Internal state and outward behavior actually matching",g:true},
+    {t:"Coral",d:"builds its structure slowly out of its own skeleton, creating habitat for thousands of other lives. Slow-built, generous architecture",g:false},
+    {t:"Cactus",d:"stores what it needs during scarcity. Preparedness without excess",g:false},
+    {t:"Cocoon",d:"transformation happens where no one can see it. Change that requires privacy",g:false},
+    {t:"Cairn",d:"stones stacked one at a time, marking a path for whoever comes after. Guidance left behind, built piece by piece",g:false},
+    {t:"Clay",d:"shapeless until worked, holds whatever form it's given and hardens into permanence. Malleable, then lasting",g:false},
+    {t:"Compass",d:"doesn't generate direction, just stays true to it. Constancy amid spin",g:false},
+    {t:"Callus",d:"skin's response to repeated friction, protection built exactly where needed. Toughness formed at the point of contact",g:false},
+    {t:"Chrysalis",d:"a stage, not a permanent state. Invisible becoming",g:false}
+  
+  ],
+  D:[
+    {t:"Deliberate",d:"Chosen, not reactive — every movement a decision",g:false},
+    {t:"Devoted",d:"Committed to the process even when the process is hard",g:false},
+    {t:"Dignified",d:"Moving with inherent worth that requires no external confirmation",g:false},
+    {t:"Discerning",d:"Reading the room — internal and external — with accuracy",g:false},
+    {t:"Durable",d:"Built to last under real conditions, not ideal ones",g:false},
+    {t:"Dependable",d:"Showing up consistently — the nervous system learns safety through repetition",g:false},
+    {t:"Done enough",d:"The work today was sufficient — the account is not overdrawn",g:false},
+    {t:"Dawn",d:"The light that comes without being summoned — reliability you can set your body by",g:false},
+    {t:"Dew",d:"Evidence that something happened overnight — quiet accumulation",g:false},
+    {t:"Deep water",d:"Vast, calm below the surface — what regulation feels like from the inside",g:false},
+    {t:"Downstream",d:"Letting the current help — not every battle requires upstream effort",g:false},
+    {t:"Dormant but alive",d:"Winter state — resting, not dead, preparing for the return",g:false},
+    {t:"Doing my best",d:"The honest metric — effort over outcome",g:false},
+    {t:"Done the work",d:"Past tense and acknowledged — this has a different quality than intention",g:false},
+    {t:"Decompressing",d:"The system releasing pressure — an active and legitimate form of progress",g:false},
+    {t:"Defrosting",d:"The slow return of sensation after numbness — a sign the work is working",g:false},
+    {t:"Darwin",d:"Patient observation over time — the data reveals itself to those who stay",g:false},
+    {t:"Daedalus",d:"Builder, inventor, problem-solver — the engineering mind that finds a way",g:false},
+    {t:"The Dalai Lama",d:"Equanimity and compassion as a nervous system state — not a performance",g:false},
+    {t:"Dynamic Resilience",d:"Absorbing stress and structurally adapting so the system returns stronger than its previous baseline",g:true},
+    {t:"Dopamine",d:"The reward signal — your brain marking progress as worth repeating",g:true},
+    {t:"Dendrite",d:"The receiving branch of a neuron — what grows with consistent daily practice",g:true},
+    {t:"Daring",d:"Willing to try what hasn't been tried before",g:false},
+    {t:"Decisive",d:"Making choices from a regulated place rather than freezing",g:false},
+    {t:"Dedicated",d:"Showing up consistently — for yourself and for others",g:false},
+    {t:"Deep",d:"Substantial, not surface — you run further down than people see",g:false},
+    {t:"Determined",d:"Committed to the path even when it gets hard",g:false},
+    {t:"Diligent",d:"Thorough and consistent — the practice actually sticks",g:false},
+    {t:"Dynamic",d:"Alive, responsive, not static or fixed",g:false},
+    {t:"Driven",d:"Motivated from the inside, not the outside",g:false},
+    {t:"Dauntless",d:"Unintimidated by difficulty — it doesn't get to decide for you",g:false},
+    {t:"Dexterous",d:"Skilled in the ways that count — hands, mind, and all",g:false},
+    {t:"Direct",d:"Clear in communication without being cruel",g:false},
+    {t:"Distinguished",d:"Set apart by character, not circumstance",g:false},
+    {t:"Dazzling",d:"More impressive than you currently allow yourself to believe",g:false},
+    {t:"Deft",d:"Precise, efficient, skilled — the body knowing what to do",g:false},
+    {t:"Deserving",d:"Entitled to good things not because you earned them but because you exist",g:false},
+    {t:"Delightful",d:"Your presence is actually a gift to the people around you",g:false},
+    {t:"Developing",d:"Growth is happening even when it isn't visible yet",g:false},
+    {t:"Disciplined",d:"Doing the thing on the days you don't feel like it",g:false},
+    {t:"Down-to-earth",d:"Grounded in what's real, not performing for effect",g:false},
+    {t:"Dutiful",d:"Following through because you said you would",g:false},
+    {t:"Diplomatic",d:"Saying the hard thing in a way that can actually be heard",g:false},
+    {t:"Distinct",d:"Recognizably, unmistakably yourself",g:false},
+    {t:"Door",d:"A boundary that can also be an invitation, depending who's holding it",g:false},
+    {t:"Dock",d:"The fixed point boats return to, even after going far",g:false},
+    {t:"Drum",d:"Sets the pace everything else moves to",g:false},
+    {t:"Dial",d:"Precise adjustment — not all or nothing, just the right amount",g:false},
+    {t:"Dog",d:"Loyalty offered before it's earned, and kept even when it's tested",g:false},
+    {t:"Dolphin",d:"Intelligent, social, and still plays — capability doesn't cancel out joy",g:false},
+    {t:"Deer",d:"Alert without being frozen, gentle without being weak",g:false},
+    {t:"Dragonfly",d:"Can move in every direction at once, including straight backward",g:false},
+    {t:"David",d:"Went up against an opponent everyone else assumed was unbeatable",g:false},
+    {t:"Diana/Artemis",d:"Goddess of the hunt and the wild places, answering to no one",g:false},
+    {t:"Dorothea Lange",d:"Photographed the Depression's human cost so it couldn't be looked away from",g:false},
+    {t:"Douglas MacArthur",d:"Vowed to return, and did",g:false},
+    {t:"Desmond Doss",d:"Saved dozens of lives in combat without ever carrying a weapon",g:false},
+    {t:"Dolly Parton",d:"Built an empire from nothing and quietly funds literacy programs without needing credit",g:false},
+    {t:"Don Quixote",d:"Kept charging at what he believed in, undeterred by everyone calling it madness",g:false},
+    {t:"\"Don't judge a book by its cover.\"",d:"What's visible on the surface isn't the whole story",g:false},
+    {t:"\"Deeds, not words.\"",d:"Follow-through is what actually matters, not the promise",g:false},
+    {t:"\"Doubt kills more dreams than failure ever will.\"",d:"Never starting costs more than trying and falling short",g:false},
+    {t:"Discipline (vs. motivation)",d:"Doing the action because it's decided, not because you feel like it in the moment",g:true},
+    {t:"Default mode network",d:"The brain's background activity during rest, often where rumination lives",g:true},
+    {t:"Dysregulation",d:"A nervous system state that's overwhelmed and struggling to return to baseline",g:true},
+    {t:"Driftwood",d:"shaped entirely by what it survived, still buoyant, still useful. Altered by hardship without being destroyed by it",g:false},
+    {t:"Dune",d:"holds its shape against constant wind by shifting, not resisting. Stability through movement",g:false},
+    {t:"Deep root",d:"the part of the tree no one sees, the reason the visible part doesn't fall. Support that goes unrecognized",g:false},
+    {t:"Diamond",d:"carbon under extreme pressure and time, nothing added, just compressed. Value produced by pressure",g:false},
+    {t:"Delta",d:"where a river meets the sea and spreads into something fertile and wide instead of ending. An ending that becomes a beginning",g:false},
+    {t:"Dormancy",d:"some seeds and animals wait, not dead, just not yet. Rest as strategy, not failure",g:false}
+  
+  ],
+  E:[
+    {t:"Embodied",d:"Living inside the body rather than observing it from a distance",g:false},
+    {t:"Earnest",d:"Genuine, unperformed effort — the real thing, not the presentation",g:false},
+    {t:"Even-keeled",d:"Steady state — not numb, not reactive, just level",g:false},
+    {t:"Emerging",d:"Coming through — not arrived yet, but clearly on the way",g:false},
+    {t:"Enduring",d:"Still standing after everything — this is not nothing",g:false},
+    {t:"Exact enough",d:"Precision without perfectionism — accurate does not mean flawless",g:false},
+    {t:"Established",d:"Foundations laid — the structure is real",g:false},
+    {t:"Equinox",d:"Perfect balance of light and dark — a moment the system actually achieves equilibrium",g:false},
+    {t:"Earth",d:"The thing you stand on — always there, never having to be earned",g:false},
+    {t:"Ember",d:"Small but still burning — the survival of the original signal",g:false},
+    {t:"Easy in my skin",d:"The lived experience of regulation — comfort inside the body",g:false},
+    {t:"Enough",d:"The word that stops the comparison — the benchmark that was always here",g:false},
+    {t:"Exhale",d:"The parasympathetic breath — the body's built-in off switch",g:false},
+    {t:"Ease",d:"The absence of unnecessary effort — movement without friction",g:false},
+    {t:"Existing is enough",d:"Presence as sufficient — not a prerequisite for worth",g:false},
+    {t:"Einstein",d:"Imagination and patience over brute force — the elegant solution takes time",g:false},
+    {t:"Eleanor Roosevelt",d:"Sovereignty of self — no permission required from outside",g:false},
+    {t:"Executive Function",d:"The brain's planning and decision-making layer — what regulation unlocks and dysregulation closes down",g:true},
+    {t:"Efference",d:"Outbound motor signals — the body acting on what the brain decided",g:true},
+    {t:"Eager",d:"Actually wanting the next thing — appetite for life returning",g:false},
+    {t:"Efficient",d:"Doing what's needed without the burden of excess",g:false},
+    {t:"Eloquent",d:"Your words land — what you say has weight and worth",g:false},
+    {t:"Empathetic",d:"Feeling into others' experience without losing yourself in it",g:false},
+    {t:"Empowered",d:"Operating from agency rather than survival",g:false},
+    {t:"Encouraging",d:"Lifting what's around you, including yourself",g:false},
+    {t:"Energetic",d:"The battery is charging — this is what regulation feels like",g:false},
+    {t:"Engaged",d:"In it, not watching from a distance",g:false},
+    {t:"Enlightened",d:"More awake to what's real than you were before",g:false},
+    {t:"Enthusiastic",d:"Actually excited — the nervous system coming back online",g:false},
+    {t:"Exceptional",d:"Genuinely above ordinary in ways you consistently underestimate",g:false},
+    {t:"Excellent",d:"Doing this well, even when it doesn't feel that way",g:false},
+    {t:"Expansive",d:"Bigger than the survival story allowed you to be",g:false},
+    {t:"Expressive",d:"Communicating what's real — not performing, actually expressing",g:false},
+    {t:"Extraordinary",d:"Outside the ordinary range — what you've survived and emerged from qualifies",g:false},
+    {t:"Equitable",d:"Fair to yourself and others — the double standard dissolves",g:false},
+    {t:"Elevated",d:"Operating from a higher baseline than before",g:false},
+    {t:"Essential",d:"Necessary, not optional — your presence actually matters",g:false},
+    {t:"Evolving",d:"In motion toward something better — and that motion is the point",g:false},
+    {t:"Effective",d:"What you do actually produces the result you meant",g:false},
+    {t:"Enterprising",d:"Willing to build the thing instead of waiting for it to appear",g:false},
+    {t:"Equanimous",d:"Steady regardless of which way the news goes",g:false},
+    {t:"Exact",d:"Precise — saying and doing exactly what's meant, no more, no less",g:false},
+    {t:"Exuberant",d:"Alive with energy that doesn't need permission",g:false},
+    {t:"Even-tempered",d:"The reaction matches the event, not the worst-case story about it",g:false},
+    {t:"Easygoing",d:"Able to let the small stuff stay small",g:false},
+    {t:"Elastic",d:"Stretches under load and returns to shape",g:false},
+    {t:"Ethical",d:"Doing right even when it costs something",g:false},
+    {t:"Even-handed",d:"Treating people fairly, including the ones you don't like",g:false},
+    {t:"Engine",d:"Converts stored potential into actual forward motion",g:false},
+    {t:"Envelope",d:"Holds something private safely until it reaches the right hands",g:false},
+    {t:"Easel",d:"Holds the work upright while it's still being made",g:false},
+    {t:"Eagle",d:"Sees the whole landscape from a height most things never reach",g:false},
+    {t:"Elephant",d:"Never forgets, and never abandons its own",g:false},
+    {t:"Earthworm",d:"Unseen and unglamorous, and the entire reason the soil above it stays alive",g:false},
+    {t:"Echo (myth)",d:"Reduced to repeating only what others said, and still found a way to be heard",g:false},
+    {t:"Eve",d:"The first to choose knowledge over staying comfortable and unaware",g:false},
+    {t:"Elizabeth I",d:"Ruled alone for decades in a world that assumed she needed a husband to do it",g:false},
+    {t:"Emily Dickinson",d:"Wrote nearly two thousand poems in private, unconcerned with recognition",g:false},
+    {t:"Ernest Shackleton",d:"Got every one of his men home alive after the expedition itself failed completely",g:false},
+    {t:"Epictetus",d:"Taught that freedom lives in what you can actually control, having lived as a slave himself",g:false},
+    {t:"\"Every cloud has a silver lining.\"",d:"Even hard circumstances usually carry some real benefit inside them",g:false},
+    {t:"\"Empty vessels make the most noise.\"",d:"The loudest voice in the room isn't always the one with the most substance",g:false},
+    {t:"\"Early bird gets the worm.\"",d:"Getting started early creates an advantage",g:false},
+    {t:"Equanimity",d:"Emotional steadiness that holds regardless of which way events go",g:true},
+    {t:"Embodiment",d:"Living inside felt bodily experience, not just abstract thought about it",g:true},
+    {t:"Emotional regulation",d:"The capacity to experience a feeling without being run by it",g:true},
+    {t:"Erosion",d:"slow reshaping by consistent contact, revealing what's underneath. Change so gradual it looks like nothing's happening",g:false},
+    {t:"Estuary",d:"where fresh and salt water meet and neither erases the other. Two different things combining into something richer",g:false},
+    {t:"Echo",d:"sound returning changed by the space it traveled through. What persists after the original moment",g:false},
+    {t:"Evergreen",d:"keeps its color through the season everything else goes bare. Consistency that doesn't depend on conditions",g:false},
+    {t:"Exoskeleton",d:"worn on the outside, must be shed entirely for growth to continue. Growth that requires discarding what used to protect you",g:false}
+  
+  ],
+  F:[
+    {t:"Flexible",d:"Responsive without losing structure — the difference between adaptation and collapse",g:false},
+    {t:"Faithful",d:"Committed to the process before the results are visible",g:false},
+    {t:"Fluid",d:"Moving without resistance — the state the nervous system reaches through practice",g:false},
+    {t:"Focused",d:"Directed attention — the opposite of the scattered survival mode",g:false},
+    {t:"Free",d:"Operating without the invisible fence of legacy fear",g:false},
+    {t:"Full",d:"Nothing missing in this moment — complete as currently configured",g:false},
+    {t:"Forward-moving",d:"Direction confirmed — even small movement counts",g:false},
+    {t:"Fine",d:"Not performing wellness, not drowning — genuinely okay",g:false},
+    {t:"Found",d:"Located — no longer lost in the old story",g:false},
+    {t:"Forest floor",d:"Rich, slow, teeming with quiet life — what recovery looks like underneath",g:false},
+    {t:"Fig tree",d:"Ancient, deeply rooted, reliable fruit every season without drama",g:false},
+    {t:"Flow",d:"The state where skill meets challenge perfectly — what regulation makes possible",g:false},
+    {t:"First light",d:"Before the full reveal — the moment the direction becomes clear",g:false},
+    {t:"Fern",d:"Ancient, thrives in shadow — the ability to grow in conditions that aren't ideal",g:false},
+    {t:"Forgiving myself",d:"Not excusing — releasing. The difference matters.",g:false},
+    {t:"Finishing what I started",d:"The nervous system learning follow-through — a new pattern being laid",g:false},
+    {t:"Falling forward",d:"Progress that doesn't require elegance — direction over form",g:false},
+    {t:"Free of the old story",d:"The narrative no longer running in the background",g:false},
+    {t:"Frida Kahlo",d:"Radical self-witness — made art from the wound without flinching",g:false},
+    {t:"Frederick Douglass",d:"Self-authorship against every external pressure — wrote himself free",g:false},
+    {t:"Fascia",d:"The connective tissue web holding everything together — the body's internal communication network",g:true},
+    {t:"Fight-Flight-Freeze-Fawn",d:"The four survival responses we're rewiring away from — none of them are character flaws",g:true},
+    {t:"Fearless",d:"Not the absence of fear — the refusal to be governed by it",g:false},
+    {t:"Fierce",d:"Intensity in service of yourself, not against yourself",g:false},
+    {t:"Flourishing",d:"The nervous system doing what it does when the threat is removed",g:false},
+    {t:"Forthright",d:"Clear, honest, and direct without being cruel",g:false},
+    {t:"Frank",d:"Saying what's real without the spin",g:false},
+    {t:"Fresh",d:"Reset, renewed — the morning state the work builds toward",g:false},
+    {t:"Friendly",d:"Warm toward others because you're finally warmer toward yourself",g:false},
+    {t:"Fulfilled",d:"The experience of needs actually being met",g:false},
+    {t:"Fundamental",d:"At the core, essential — not peripheral to the story",g:false},
+    {t:"Funny",d:"The humor returning is a reliable sign the system is coming back online",g:false},
+    {t:"Fervent",d:"Passionate about the work and what it's quietly building",g:false},
+    {t:"Formidable",d:"More than people expected — including you",g:false},
+    {t:"Forthcoming",d:"Open, willing to share, not contracted",g:false},
+    {t:"Forgiving",d:"Releasing the grip that costs more energy than it protects",g:false},
+    {t:"Free-spirited",d:"Not locked into the old scripts anymore",g:false},
+    {t:"Fine-tuned",d:"Calibrated, precise — the system is working well",g:false},
+    {t:"Fit",d:"Capable of what's required — physically, mentally, and otherwise",g:false},
+    {t:"Flowing",d:"Moving without resistance — what regulation actually feels like",g:false},
+    {t:"Fair",d:"Judging the situation, not the person's worst moment",g:false},
+    {t:"Firm",d:"Holding a boundary without needing to raise your voice",g:false},
+    {t:"Forceful",d:"Bringing real weight when the moment calls for it",g:false},
+    {t:"Free-thinking",d:"Reasoning it out yourself instead of borrowing someone else's conclusion",g:false},
+    {t:"Fruitful",d:"What you plant actually produces something",g:false},
+    {t:"Full-hearted",d:"All in — nothing held back out of self-protection",g:false},
+    {t:"Farsighted",d:"Seeing consequences down the road, not just the next five minutes",g:false},
+    {t:"Functional",d:"Actually working, in the ways that count, today",g:false},
+    {t:"Fluent",d:"Moving through something — a language, a skill, a feeling — without translating first",g:false},
+    {t:"Fortified",d:"Reinforced against what already tried to break it",g:false},
+    {t:"Foundation",d:"Unseen once the building's up, but the reason it's still standing",g:false},
+    {t:"Flame",d:"Small and containable, or enough to change everything — same source",g:false},
+    {t:"Forge",d:"Where heat and pressure turn raw material into something useful",g:false},
+    {t:"Fulcrum",d:"The still point that makes leverage possible",g:false},
+    {t:"Fox",d:"Quick, adaptive thinking that finds the way around, not just through",g:false},
+    {t:"Falcon",d:"The fastest animal on earth, and precise even at full speed",g:false},
+    {t:"Firefly",d:"Makes its own light, and uses it to signal, not to be seen",g:false},
+    {t:"Florence Nightingale",d:"Reorganized battlefield medicine through data, not just compassion",g:false},
+    {t:"Franklin D. Roosevelt",d:"Led through the country's hardest years while managing a disability he mostly kept private",g:false},
+    {t:"Flannery O'Connor",d:"Wrote unflinchingly about grace and violence while living with a chronic illness",g:false},
+    {t:"\"Fall down seven times, stand up eight.\"",d:"Persistence outlasts the number of times you've been knocked down",g:false},
+    {t:"\"Fortune favors the bold.\"",d:"Taking the risk is often what creates the opportunity",g:false},
+    {t:"\"Feed the right wolf.\"",d:"What you give attention and energy to is what grows stronger in you",g:false},
+    {t:"Fight-or-flight",d:"The body's rapid activation response to a perceived threat",g:true},
+    {t:"Flow state",d:"Deep, focused absorption in an activity where effort feels almost effortless",g:true},
+    {t:"Fortitude",d:"Sustained strength of mind through prolonged difficulty",g:true},
+    {t:"Fossil",d:"pressure and time turn something that lived into something that lasts millions of years. What's preserved outlives what created it",g:false},
+    {t:"Fault line",d:"where pressure has already been released before, often more stable now. Old ruptures, current strength",g:false},
+    {t:"Frost",d:"forms in the coldest, stillest conditions, tracing the exact shape of what it touches. Delicate detail born from harsh conditions",g:false},
+    {t:"Ferment",d:"breakdown that produces something more complex and valuable. Transformation through controlled decay",g:false}
+  
+  ],
+  G:[
+    {t:"Grounded",d:"Rooted in this moment, this body, this breath",g:false},
+    {t:"Grateful",d:"Noticing what's present rather than cataloguing what's missing",g:false},
+    {t:"Genuine",d:"Unperformed — the real version, not the one built for approval",g:false},
+    {t:"Generous",d:"Giving from actual fullness, not depletion or obligation",g:false},
+    {t:"Gritty",d:"Staying in it when the staying is hard — not glamorous, just real",g:false},
+    {t:"Gathered",d:"Pulled back together from the scattered state — recollected",g:false},
+    {t:"Good enough",d:"The standard that ends the war between done and perfect",g:false},
+    {t:"Getting there",d:"Valid progress that doesn't require arrival to count",g:false},
+    {t:"Grove",d:"A community of trees sharing root systems underground — connection below the surface",g:false},
+    {t:"Granite",d:"Immovable, ancient, indifferent to weather — what the regulated self feels like",g:false},
+    {t:"Growing season",d:"The period when conditions are right and the work compounds visibly",g:false},
+    {t:"Going at my own pace",d:"The only pace that is actually sustainable",g:false},
+    {t:"Grace",d:"Moving with ease that doesn't fight itself",g:false},
+    {t:"Giving myself room",d:"The margin the nervous system needs to regulate",g:false},
+    {t:"Gentle with myself",d:"The practice that makes everything else possible",g:false},
+    {t:"Gandhi",d:"Nonviolent resistance as a nervous system state — internal authority without aggression",g:false},
+    {t:"Georgia O'Keeffe",d:"Deep solitude as creative power — the interior as the source",g:false},
+    {t:"Grey matter",d:"The brain's processing tissue — where decisions, awareness, and executive function live",g:true},
+    {t:"Gamma waves",d:"High-focus brain state — what sustained regulated practice eventually produces",g:true},
+    {t:"Gallant",d:"Brave and honorable — showing up with grace under pressure",g:false},
+    {t:"Gifted",d:"Naturally talented in ways you've consistently undervalued",g:false},
+    {t:"Giving",d:"Generosity as a character trait, not just an occasional action",g:false},
+    {t:"Glowing",d:"Radiating something others can actually feel when you enter a room",g:false},
+    {t:"Graceful",d:"Moving through difficulty with ease and dignity",g:false},
+    {t:"Gracious",d:"Warm and generous in spirit, especially under pressure",g:false},
+    {t:"Grand",d:"Significant and impressive — not small, not marginal",g:false},
+    {t:"Great",d:"Beyond ordinary — and by any honest measure you qualify",g:false},
+    {t:"Growing",d:"Actively developing right now, even when it's not visible",g:false},
+    {t:"Guided",d:"Connected to something pointing you in the right direction",g:false},
+    {t:"Gentle",d:"Strong enough not to need to be rough",g:false},
+    {t:"Good",d:"Simply and profoundly good — this one needs no qualifier",g:false},
+    {t:"Goal-oriented",d:"Directed, purposeful, moving toward something real",g:false},
+    {t:"Gutsy",d:"Brave in the small daily ways that actually change things",g:false},
+    {t:"Glorious",d:"Deserving of recognition and celebration — both",g:false},
+    {t:"Groundbreaking",d:"Doing something that hasn't been done before — including this",g:false},
+    {t:"Growth-oriented",d:"Measuring progress by direction, not by finish line",g:false},
+    {t:"Good-humored",d:"Able to find the funny part without using it to dodge the real part",g:false},
+    {t:"Game",d:"Willing to try it, even without a guarantee",g:false},
+    {t:"Gate",d:"Decides what comes in and what doesn't, on purpose",g:false},
+    {t:"Gyroscope",d:"Stays oriented no matter which way the outside is spinning",g:false},
+    {t:"Ground",d:"What everything else gets measured and built against",g:false},
+    {t:"Girder",d:"Carries load that isn't visible from outside the structure",g:false},
+    {t:"Goose",d:"Takes its turn at the front of the formation, then falls back and lets someone else lead",g:false},
+    {t:"Gorilla",d:"Enormous strength, mostly kept in reserve, mostly gentle",g:false},
+    {t:"Goat",d:"Sure-footed on terrain that would stop almost anything else",g:false},
+    {t:"Galileo",d:"Kept insisting on what the evidence showed, even under threat",g:false},
+    {t:"Grace Hopper",d:"Wrote the first compiler and pushed computing toward something more people could use",g:false},
+    {t:"Guinevere",d:"Caught between duty and desire, judged more harshly than the men around her",g:false},
+    {t:"\"Give credit where credit is due.\"",d:"Acknowledge the people who actually earned it",g:false},
+    {t:"\"Go the extra mile.\"",d:"Doing more than the minimum required is what sets work apart",g:false},
+    {t:"\"Grace under pressure.\"",d:"Staying composed and dignified specifically when it's hardest to",g:false},
+    {t:"Grounding (technique)",d:"A practice used to bring attention back into the present moment and the body",g:true},
+    {t:"Grit",d:"Sustained passion and persistence toward a long-term goal",g:true},
+    {t:"Glacier",d:"moves so slowly it looks still, yet carves entire landscapes over time. Force that doesn't need speed",g:false},
+    {t:"Grain",d:"the record of a tree's growing seasons, every hardship visible in the pattern. History becomes structure",g:false},
+    {t:"Geode",d:"plain, even ugly, on the outside; crystalline within. Value not visible from the outside",g:false},
+    {t:"Gravity",d:"the constant, invisible force holding everything in place. Never announcing itself",g:false}
+  
+  ],
+  H:[
+    {t:"Honest",d:"Operating without the distortion of performance or protective fiction",g:false},
+    {t:"Held",d:"Contained — not alone in the experience",g:false},
+    {t:"Hopeful",d:"Not naive — choosing the trajectory that includes a better state",g:false},
+    {t:"Human",d:"The permission to have limits, need rest, and not be a machine",g:false},
+    {t:"Healing",d:"Active process — not a destination but a direction",g:false},
+    {t:"Healthy",d:"The body doing what it was designed to do when the threat is removed",g:false},
+    {t:"Here",d:"Confirmed presence — not in the past, not in the future, here",g:false},
+    {t:"Heart-forward",d:"Leading with connection rather than defense",g:false},
+    {t:"Hearth",d:"The warm center — the place the nervous system recognizes as safe",g:false},
+    {t:"Harbor",d:"Shelter from the open sea — the earned pause",g:false},
+    {t:"Horizon",d:"Always visible, always giving direction — not a wall, a line",g:false},
+    {t:"Honeycomb",d:"Perfect structure built cooperatively — efficiency and beauty as the same thing",g:false},
+    {t:"Home in my body",d:"The destination of regulation — the body as safe address",g:false},
+    {t:"Holding on",d:"The sometimes unglamorous form that survival takes — it counts",g:false},
+    {t:"Halfway there counts",d:"The metric that keeps people in the practice",g:false},
+    {t:"Have what I need",d:"The discovery that sufficiency was here all along",g:false},
+    {t:"Harriet Tubman",d:"Freedom as a lived practice — went back again and again",g:false},
+    {t:"Hippocrates",d:"The body knows how to heal — the original premise of this work",g:false},
+    {t:"Hippocampus",d:"The brain's memory and emotional regulation center — what trauma affects most, what practice restores",g:true},
+    {t:"Homeostasis",d:"The body's drive to return to balance — what regulation actively supports",g:true},
+    {t:"Hardy",d:"Strong and capable of enduring what comes — tested, not fragile",g:false},
+    {t:"Harmonious",d:"In balance — the hemispheres, the inner life, the daily rhythm",g:false},
+    {t:"Heartfelt",d:"Genuine and sincere — coming from the real self, not the defended one",g:false},
+    {t:"Helpful",d:"Contributing from actual capacity, not obligation or fear",g:false},
+    {t:"Heroic",d:"Quiet, daily courage — this counts more than the dramatic kind",g:false},
+    {t:"Humble",d:"Appropriately modest without self-diminishment — there is a difference",g:false},
+    {t:"High-spirited",d:"Energized, alive, awake to what the day holds",g:false},
+    {t:"Honorable",d:"Operating with integrity even when no one is watching",g:false},
+    {t:"Happy",d:"The state the nervous system was actually designed to support",g:false},
+    {t:"Healed",d:"Past tense — it happened, and it is still happening",g:false},
+    {t:"Humane",d:"Treating yourself and others with fundamental dignity",g:false},
+    {t:"Hardworking",d:"Putting in the actual effort consistently — not just intending to",g:false},
+    {t:"Heart-led",d:"Moving from genuine feeling rather than from defense",g:false},
+    {t:"Hilarious",d:"The humor returning is one of the clearest signs of regulation",g:false},
+    {t:"Hunger",d:"Appetite for life returning — the system waking back up",g:false},
+    {t:"Holistic",d:"Seeing yourself as a whole — not just the broken parts",g:false},
+    {t:"Health-minded",d:"Making the choice that the body will thank you for later",g:false},
+    {t:"Handy",d:"Capable with your hands — able to fix, build, or make something work",g:false},
+    {t:"Hammer",d:"Simple tool, direct force, exactly where it's aimed",g:false},
+    {t:"Hourglass",d:"A reminder that the sand keeps moving whether you watch it or not",g:false},
+    {t:"Hawk",d:"Focus sharp enough to spot the one detail that matters from very far away",g:false},
+    {t:"Horse",d:"Powerful and still willing to be led, when the trust is earned",g:false},
+    {t:"Hedgehog",d:"Soft on the inside, and knows exactly how to protect that",g:false},
+    {t:"Hummingbird",d:"Impossibly small, and still crosses entire continents",g:false},
+    {t:"Helen Keller",d:"Learned to communicate with the world through a single hand at a water pump",g:false},
+    {t:"Hemingway",d:"Believed a short, true sentence outworks a long, dishonest one",g:false},
+    {t:"Homer",d:"Credited with epics that have outlasted nearly everything else from their era",g:false},
+    {t:"Hypatia",d:"A mathematician and philosopher who taught openly in a world that punished her for it",g:false},
+    {t:"\"Home is where you make it.\"",d:"A sense of belonging can be built, not just inherited",g:false},
+    {t:"\"Hold the line.\"",d:"Keep the boundary in place even under sustained pressure",g:false},
+    {t:"\"Hope for the best, prepare for the rest.\"",d:"Stay optimistic while still being realistic about what could happen",g:false},
+    {t:"Habituation",d:"The nervous system's natural decrease in response to a repeated, familiar stimulus",g:true},
+    {t:"Hypervigilance",d:"A heightened, exhausting state of constant threat-scanning",g:true},
+    {t:"Heartwood",d:"the dense core of a tree that gives it structural strength; the living part is just the outer ring. Strength doesn't require visible life",g:false},
+    {t:"Hive",d:"no single bee could survive alone; the structure itself is the strategy. Strength through interdependence",g:false},
+    {t:"Husk",d:"the part shed so the seed inside can survive and grow. Protective layers meant to be outgrown",g:false}
+  
+  ],
+  I:[
+    {t:"Intuitive",d:"The body knowing before the mind catches up — trusting that signal",g:false},
+    {t:"Intact",d:"Nothing essential was destroyed — damaged is not the same as gone",g:false},
+    {t:"Intentional",d:"Chosen rather than automatic — the opposite of the triggered state",g:false},
+    {t:"In rhythm",d:"Moving with the body's natural timing rather than against it",g:false},
+    {t:"Informed",d:"Making decisions from data rather than fear",g:false},
+    {t:"Invested",d:"Committed to this — not just passing through",g:false},
+    {t:"In process",d:"Not finished, not broken — in the middle of the work",g:false},
+    {t:"Improving",d:"The trajectory that matters more than the current position",g:false},
+    {t:"Inlet",d:"A sheltered opening — the body finding an easier way in",g:false},
+    {t:"In bloom",d:"Open, available, alive to what's possible right now",g:false},
+    {t:"Island",d:"Self-contained and sufficient — enough on its own",g:false},
+    {t:"In my body",d:"Not dissociated — actually here, actually feeling",g:false},
+    {t:"In the repair",d:"The active work happening even when it's not visible",g:false},
+    {t:"I showed up",d:"The complete requirement — nothing more was asked",g:false},
+    {t:"I am not my history",d:"The past is data, not identity",g:false},
+    {t:"Imhotep",d:"Physician, architect, healer — the original mind-body practitioner in recorded history",g:false},
+    {t:"Interoception",d:"The ability to feel what's happening inside the body — the core skill this program builds",g:true},
+    {t:"Integration",d:"When the two hemispheres work as one coherent system — the goal of all bilateral practice",g:true},
+    {t:"Imaginative",d:"Finding creative solutions — not locked into the old routes",g:false},
+    {t:"Impassioned",d:"Deeply moved by what matters — the feeling is returning",g:false},
+    {t:"Impressive",d:"Genuinely remarkable, whether or not you currently own that",g:false},
+    {t:"Independent",d:"Capable of standing on your own terms",g:false},
+    {t:"Industrious",d:"Working consistently and building something real",g:false},
+    {t:"Influential",d:"Your presence changes the room — more than you track",g:false},
+    {t:"Innovative",d:"Finding new paths through old problems",g:false},
+    {t:"Insightful",d:"Seeing what others miss — the perception is real",g:false},
+    {t:"Inspired",d:"Connected to something larger than the daily grind",g:false},
+    {t:"Inspiring",d:"What you're doing actually moves other people",g:false},
+    {t:"Intelligent",d:"Sharp, capable, thinking clearly — the lights are on",g:false},
+    {t:"Introspective",d:"Willing to look inward — this takes more courage than looking outward",g:false},
+    {t:"Inventive",d:"Creating solutions that didn't exist before you showed up",g:false},
+    {t:"Inquisitive",d:"Curious, questioning, alive to learning",g:false},
+    {t:"Impactful",d:"Making a real and measurable difference",g:false},
+    {t:"Invincible",d:"Not untouchable — unbreakable at the core",g:false},
+    {t:"Irreplaceable",d:"There is no substitute for what you specifically bring",g:false},
+    {t:"Immovable",d:"The core stays steady — what passes through does not change what you are",g:false},
+    {t:"Ingenious",d:"Solving the problem with what's actually available",g:false},
+    {t:"Impartial",d:"Not letting your own stake in it distort the read",g:false},
+    {t:"Incisive",d:"Getting straight to the part that actually matters",g:false},
+    {t:"Indomitable",d:"Not something that can be talked out of continuing",g:false},
+    {t:"Instinctive",d:"The right move arrives before the reasoning catches up",g:false},
+    {t:"Iron",d:"Common element, forged into something strong through heat and pressure",g:false},
+    {t:"Inkwell",d:"A small reserve that makes the whole record possible",g:false},
+    {t:"Ibis",d:"Wades steadily through what's murky, unbothered by the mess",g:false},
+    {t:"Iguana",d:"Still, watchful, conserving energy until the exact moment it's needed",g:false},
+    {t:"Ida B. Wells",d:"Investigated and published the truth about lynching at real personal risk",g:false},
+    {t:"Isaac Newton",d:"Formalized the laws that explain motion itself, during a plague quarantine",g:false},
+    {t:"Icarus",d:"Warned about the middle path and flew too close to the extreme anyway",g:false},
+    {t:"Indira Gandhi",d:"Governed the world's largest democracy through some of its hardest decades",g:false},
+    {t:"Ignatius of Loyola",d:"Turned a personal crisis into a lifelong practice of disciplined reflection",g:false},
+    {t:"\"If the shoe fits.\"",d:"If a description is accurate, own it, whether or not it was aimed at you",g:false},
+    {t:"\"In for a penny, in for a pound.\"",d:"Once committed, follow all the way through rather than stopping halfway",g:false},
+    {t:"\"It is what it is.\"",d:"Accepting a situation as it actually is, without fighting the facts",g:false},
+    {t:"Impulse control",d:"The capacity to pause between an urge and the action that would follow it",g:true},
+    {t:"Ice",d:"under pressure becomes more transparent; when it melts, it becomes the thing that carved the canyon. Clarity and force from the same source",g:false},
+    {t:"Ivy",d:"finds its own way up a surface, using what's already standing. Resourceful growth",g:false},
+    {t:"Igneous rock",d:"formed from cooled magma; once destructive, now foundation. Origin in chaos, current stability",g:false},
+    {t:"Iceberg",d:"most of it is below the surface, and that's what determines its stability. What holds you up is rarely visible",g:false}
+  
+  ],
+  J:[
+    {t:"Judicious",d:"Knowing which battles to enter and which to leave alone",g:false},
+    {t:"Joyful",d:"The state the nervous system was designed to support when the threat is removed",g:false},
+    {t:"Just enough",d:"The precise amount — not excess, not deprivation",g:false},
+    {t:"Just here",d:"The only requirement — this breath, this moment",g:false},
+    {t:"Joy-capable",d:"Wired for it — the capacity was never lost, only suppressed",g:false},
+    {t:"Justified",d:"The experience is valid — it didn't need to make sense to anyone else",g:false},
+    {t:"Jade",d:"Ancient protective stone — carried for centuries as a grounding object",g:false},
+    {t:"Juniper",d:"Survives harsh terrain, stays green through the hardest winters",g:false},
+    {t:"Just before dawn",d:"The darkness before the change — the most important moment to stay",g:false},
+    {t:"Joining in",d:"Choosing connection over isolation — the nervous system opening",g:false},
+    {t:"Just this moment",d:"The manageable unit — not the week, not the year, just now",g:false},
+    {t:"Joy is allowed",d:"Permission statement — the nervous system sometimes needs to hear it explicitly",g:false},
+    {t:"Just as I am",d:"The stance that ends the self-improvement war",g:false},
+    {t:"Jesus",d:"Radical compassion, nonviolence, healing as daily practice — the teacher, not the institution",g:false},
+    {t:"Joan of Arc",d:"Internal certainty over external consensus — moved from inner authority alone",g:false},
+    {t:"Jovial",d:"Genuinely cheerful in a way that lifts the people around you",g:false},
+    {t:"Just",d:"Fair to yourself and others — the double standard quietly dissolving",g:false},
+    {t:"Jubilant",d:"The nervous system experiencing what full joy actually feels like",g:false},
+    {t:"Jaunty",d:"Light, lively, unburdened — moving like something has been set down",g:false},
+    {t:"Jewel-like",d:"Precious and rare — whatever anyone told you, this is accurate",g:false},
+    {t:"Joyous",d:"Full, genuine happiness — not performed, actually felt",g:false},
+    {t:"Jocular",d:"The humor is back — light enough to laugh at the absurdity",g:false},
+    {t:"Journeying",d:"On the path — not arrived, not lost, moving",g:false},
+    {t:"Jeweled",d:"Rich with experience, depth, and earned wisdom",g:false},
+    {t:"Junior to no one",d:"Not beneath anyone in worth or in value",g:false},
+    {t:"Just-hearted",d:"Operating from a place of genuine fairness and integrity",g:false},
+    {t:"Journal",d:"A place where the unfiltered version gets to exist",g:false},
+    {t:"Journey",d:"The distance covered counts, even when the destination moves",g:false},
+    {t:"Joint",d:"Where two rigid things meet and movement becomes possible",g:false},
+    {t:"Jackrabbit",d:"Built for sudden, decisive direction changes under pressure",g:false},
+    {t:"Jaguar",d:"Moves through difficult terrain others avoid, alone and unbothered",g:false},
+    {t:"Jane Austen",d:"Wrote sharply about a world that gave women almost no real power",g:false},
+    {t:"Jane Goodall",d:"Redefined how humans understand animal intelligence by simply watching closely",g:false},
+    {t:"James Baldwin",d:"Wrote with total clarity about identity, race, and what it costs to look away",g:false},
+    {t:"Jackie Robinson",d:"Broke a barrier while required to stay composed under constant provocation",g:false},
+    {t:"Jacob",d:"Wrestled through the night and came out of it changed, not unscathed",g:false},
+    {t:"\"Jump in with both feet.\"",d:"Commit fully instead of testing the water indefinitely",g:false},
+    {t:"\"Judge not, lest ye be judged.\"",d:"Extend the same grace to others that you'd want extended to you",g:false},
+    {t:"\"Jack of all trades, master of none — but oftentimes better than a master of one.\"",d:"Broad competence across many areas has its own real value",g:false},
+    {t:"Journaling (as practice)",d:"Regular written reflection used to process and track internal experience",g:true},
+    {t:"Juxtaposition",d:"Placing two different things side by side so their contrast becomes visible",g:true},
+    {t:"Jetty",d:"built to withstand direct wave impact so the harbor behind it stays calm. Absorbing force so something else can remain steady",g:false}
+  
+  ],
+  K:[
+    {t:"Keen",d:"Sharp and finely tuned — the opposite of numbed out",g:false},
+    {t:"Kind",d:"To others and, critically, to yourself — the sequence matters",g:false},
+    {t:"Known",d:"Seen and recognized — by yourself and others",g:false},
+    {t:"Kinetic",d:"In motion — the body doing what it was designed to do",g:false},
+    {t:"Kept going",d:"Past tense, already completed, belongs to you",g:false},
+    {t:"Knowledgeable",d:"Informed about the system you're working with — knowledge reduces fear",g:false},
+    {t:"Kelp forest",d:"Deep, slow, feeds entire ecosystems — what sustained practice provides",g:false},
+    {t:"Kestrel",d:"Small, precise, effortless hover — doing exactly what's needed, nothing extra",g:false},
+    {t:"Kindling",d:"Small spark, patient beginning — not everything starts as a bonfire",g:false},
+    {t:"Kindness first",d:"The practice that makes regulation possible — start here",g:false},
+    {t:"Knowing my limits",d:"Intelligence, not weakness — the body communicating accurately",g:false},
+    {t:"Knowing myself",d:"The return that regulation makes possible",g:false},
+    {t:"Kepler",d:"Patient observation revealing hidden order — the pattern was always there",g:false},
+    {t:"Kintsugi",d:"Japanese art of repairing with gold — the break becomes the beauty, not the flaw",g:false},
+    {t:"Kinesthesia",d:"The sense of your own body's position and movement in space — sharpened by bilateral practice",g:true},
+    {t:"Kaleidoscopic",d:"Multifaceted and complex in a way that is genuinely beautiful",g:false},
+    {t:"Kindled",d:"Lit up, awakened — the spark that practice builds into a flame",g:false},
+    {t:"Kindhearted",d:"Naturally warm and caring — this comes from inside, not obligation",g:false},
+    {t:"Knightly",d:"Noble and honorable in daily conduct, not just in big moments",g:false},
+    {t:"Knowing",d:"Wise and perceptive — you see more than you let on",g:false},
+    {t:"Kindred",d:"Of a similar spirit to the people who have always been your people",g:false},
+    {t:"Kingly",d:"Commanding and regal without arrogance — authority from within",g:false},
+    {t:"Knockout",d:"Genuinely striking in presence — the room notices",g:false},
+    {t:"Key",d:"Essential and central — not a background player in your own story",g:false},
+    {t:"Keel",d:"Runs the length of the ship, unseen, keeping it upright in the water",g:false},
+    {t:"Kingfisher",d:"Waits, watches, then commits fully the instant the moment is right",g:false},
+    {t:"Koala",d:"Conserves energy deliberately, not out of laziness but strategy",g:false},
+    {t:"Keith Haring",d:"Turned public spaces into accessible art while working against a diagnosis' clock",g:false},
+    {t:"King David",d:"A shepherd who became a king, flawed and still central to the story",g:false},
+    {t:"Kahlil Gibran",d:"Wrote across cultures and languages about the same core human truths",g:false},
+    {t:"Katharine Hepburn",d:"Refused to perform femininity the way the industry demanded and worked anyway",g:false},
+    {t:"Kintsugi (practice)",d:"The art of repairing broken pottery with gold, making the break part of the beauty",g:false},
+    {t:"\"Keep your head down.\"",d:"Stay focused on the work in front of you instead of the noise around it",g:false},
+    {t:"\"Keep your chin up.\"",d:"Maintain morale and dignity even during a hard stretch",g:false},
+    {t:"\"Knowledge is power.\"",d:"Understanding a situation accurately gives you more control over it",g:false},
+    {t:"Kinesthetic awareness",d:"Sensing your body's position and movement without needing to look",g:true},
+    {t:"Keystone",d:"the single central stone that holds an entire arch together. The unglamorous piece everything else depends on",g:false},
+    {t:"Kelp",d:"anchors to the ocean floor and grows toward light through moving water, forming entire forests. Rooted, but reaching",g:false},
+    {t:"Kiln",d:"where raw clay is hardened permanently by heat. Necessary intensity for permanence",g:false},
+    {t:"Knot",d:"holds precisely because of the tension in it. Strength through tension, not despite it",g:false}
+  
+  ],
+  L:[
+    {t:"Level",d:"Neither elevated nor collapsed — the stable operating state",g:false},
+    {t:"Listening",d:"To the body first — the signal was always there",g:false},
+    {t:"Loved",d:"Not earned, not contingent — present as a baseline",g:false},
+    {t:"Lasting",d:"The work compounds — what's built doesn't disappear",g:false},
+    {t:"Loyal to myself",d:"The commitment that makes all other commitments sustainable",g:false},
+    {t:"Legible",d:"The internal state readable — to yourself first",g:false},
+    {t:"Learning",d:"Still in the process — and that is exactly where growth happens",g:false},
+    {t:"Letting go",d:"Not forgetting — releasing the grip that costs more than it protects",g:false},
+    {t:"Lake",d:"Still surface, enormous depth — calm does not mean shallow",g:false},
+    {t:"Lichen",d:"Slow, ancient, thrives on bare rock — grows where others cannot",g:false},
+    {t:"Light through leaves",d:"The nervous system's experience of dappled safety — not blinding, not dark",g:false},
+    {t:"Low tide",d:"The reveal — what becomes visible when the surge recedes",g:false},
+    {t:"Lunar rhythm",d:"Governed by something larger than daily urgency — a longer cycle",g:false},
+    {t:"Landing",d:"Arriving fully — weight in the body, feet on the ground",g:false},
+    {t:"Laying the track",d:"The work before the signal — infrastructure first",g:false},
+    {t:"Loose enough",d:"Not rigid — the flexibility that prevents snap",g:false},
+    {t:"Letting the body lead",d:"Reversing the override — the body knows",g:false},
+    {t:"Leonardo da Vinci",d:"Both hands, both hemispheres, relentless curiosity — the model of bilateral genius",g:false},
+    {t:"Lao Tzu",d:"The way that cannot be forced — yielding as a form of strength",g:false},
+    {t:"Limbic System",d:"The brain's emotional processing center — what trauma lives in, what regulation renovates",g:true},
+    {t:"Lateral dominance",d:"The tendency to favor one side — what bilateral work begins to balance",g:true},
+    {t:"Luminous",d:"Radiating a quality of light that others can actually feel",g:false},
+    {t:"Lively",d:"Full of energy and genuine enthusiasm — the system waking up",g:false},
+    {t:"Lovable",d:"Worthy of love — not in spite of everything, because of it",g:false},
+    {t:"Loving",d:"Demonstrating care in action, not just in intention",g:false},
+    {t:"Legendary",d:"The kind of story worth telling — you are already living it",g:false},
+    {t:"Liberated",d:"Free from what was holding you — the weight has lifted",g:false},
+    {t:"Limitless",d:"Capacity larger than the history suggested was possible",g:false},
+    {t:"Lionhearted",d:"Brave in the truest sense — not fearless, courageous",g:false},
+    {t:"Lucid",d:"Clear-thinking and sharp — the fog is lifting",g:false},
+    {t:"Likable",d:"Genuinely easy to be around — your regulation makes room for others",g:false},
+    {t:"Lush",d:"Rich and abundant in what actually matters",g:false},
+    {t:"Light-hearted",d:"Carrying less than before — the burden is actually getting lighter",g:false},
+    {t:"Laudable",d:"Genuinely worthy of praise — and it's okay to accept that",g:false},
+    {t:"Leading",d:"Going first and showing others the way — including yourself",g:false},
+    {t:"Long-standing",d:"You have been here a long time and you are still standing",g:false},
+    {t:"Logical",d:"Thinking clearly and systematically — the executive function is online",g:false},
+    {t:"Layered",d:"Complex and deep — you are not a simple story",g:false},
+    {t:"Loyal",d:"Still standing there after it stopped being convenient",g:false},
+    {t:"Level-headed",d:"Thinking clearly precisely when it would be easiest not to",g:false},
+    {t:"Lean",d:"Nothing extra — efficient without being deprived",g:false},
+    {t:"Limber",d:"Flexible, ready to move, not locked up",g:false},
+    {t:"Lighthouse",d:"Doesn't move toward the ships — just stays lit so they can find their way",g:false},
+    {t:"Ledger",d:"An honest, ongoing record of what actually happened",g:false},
+    {t:"Loom",d:"Turns single threads into something whole, one pass at a time",g:false},
+    {t:"Lion",d:"Rests without apology, and moves with total certainty when it moves",g:false},
+    {t:"Lynx",d:"Quiet, sharp-eyed, missing very little",g:false},
+    {t:"Locust",d:"Individually small, capable of enormous force in numbers",g:false},
+    {t:"Lincoln",d:"Held the country together through its most fractured moment",g:false},
+    {t:"Louisa May Alcott",d:"Wrote to support her family and built a career few women had access to",g:false},
+    {t:"Lucille Ball",d:"Took creative and financial control of her show at a time few women had either",g:false},
+    {t:"Langston Hughes",d:"Wrote in the rhythms of the people he was writing about and for",g:false},
+    {t:"\"Let sleeping dogs lie.\"",d:"Some old conflicts are better left unstirred",g:false},
+    {t:"\"Live and learn.\"",d:"Mistakes are how real understanding actually gets built",g:false},
+    {t:"\"Leave no stone unturned.\"",d:"Be thorough — check everything before concluding there's no answer",g:false},
+    {t:"Locus of control",d:"Whether you experience outcomes as within your influence or dictated by outside forces",g:true},
+    {t:"Ladder",d:"each rung only useful in relation to the one before it. Progress built in increments",g:false},
+    {t:"Limestone",d:"formed from compressed shell and coral over millions of years, later carved by water. What's built slowly can still be reshaped",g:false},
+    {t:"Lantern",d:"carries its own light source, doesn't depend on ambient conditions. Self-sourced illumination",g:false},
+    {t:"Levee",d:"built specifically to hold back what would otherwise flood everything. Boundary as protection, not restriction",g:false}
+  
+  ],
+  M:[
+    {t:"Myelin",d:"The insulating sheath that speeds and protects neural signals — literally built by daily practice",g:true},
+    {t:"Myelinating",d:"The active process — happening right now, one session at a time",g:true},
+    {t:"Myelinated",d:"The completed pathway — signal moving clean, fast, and without interference",g:true},
+    {t:"Motor memory building",d:"The body learning the thing without the mind having to manage it",g:true},
+    {t:"Mirror Neurons",d:"The brain cells that learn by watching — why modeling and demonstration matter",g:true},
+    {t:"Motor Cortex",d:"The region commanding voluntary movement — directly activated by nondominant hand work",g:true},
+    {t:"Mindful",d:"Paying attention to what's actually happening — the prerequisite for change",g:false},
+    {t:"Meaningful",d:"Connected to something that matters — not arbitrary",g:false},
+    {t:"Mobile",d:"Able to move, change position, respond — the opposite of frozen",g:false},
+    {t:"Magnetic",d:"Drawing in rather than pushing away — internal authority",g:false},
+    {t:"Mature",d:"Developed through time and pressure — not rushed",g:false},
+    {t:"Moss",d:"Slow, persistent, covers everything gently — the quiet version of relentless",g:false},
+    {t:"Morning",d:"The reset — regardless of what the night held",g:false},
+    {t:"Meadow",d:"Open ground after the forest — space to see the whole landscape",g:false},
+    {t:"Mountain",d:"Immovable, always there — the standard against which weather is measured",g:false},
+    {t:"Miles ahead of yesterday",d:"The only competition that matters",g:false},
+    {t:"Moving at my own pace",d:"The only pace the nervous system will actually build on",g:false},
+    {t:"Making room",d:"Deliberately creating space — not waiting for it to appear",g:false},
+    {t:"Meant to be here",d:"Belonging is not conditional on performance",g:false},
+    {t:"Marcus Aurelius",d:"Daily self-regulation as philosophy — not performance, not theory, practice",g:false},
+    {t:"Mozart",d:"Discipline and flow as the same state — the practice so deep it becomes effortless",g:false},
+    {t:"Mary Magdalene",d:"Witness to transformation — present for the whole journey, not just the highlight",g:false},
+    {t:"Magnificent",d:"Impressively great in scope and presence — this is not an exaggeration",g:false},
+    {t:"Majestic",d:"Moving with stately dignity — commanding in the best sense",g:false},
+    {t:"Masterful",d:"Deeply skilled through practice and time — earned, not given",g:false},
+    {t:"Merciful",d:"Showing compassion, especially and critically toward yourself",g:false},
+    {t:"Mighty",d:"Genuinely powerful in the ways that actually count",g:false},
+    {t:"Motivated",d:"Your direction is coming back online — the compass is working",g:false},
+    {t:"Multifaceted",d:"More complex and interesting than any single story allows",g:false},
+    {t:"Marvelous",d:"Genuinely wonderful — worth marveling at, including by yourself",g:false},
+    {t:"Moving",d:"In motion — and emotionally resonant to the people around you",g:false},
+    {t:"Meticulous",d:"Careful and precise in the right measure — this is a strength",g:false},
+    {t:"Momentous",d:"The things you are doing carry real and lasting weight",g:false},
+    {t:"Methodical",d:"Deliberate, systematic — the practice is building something real",g:false},
+    {t:"Mellow",d:"Calm and at ease — the regulated version of yourself",g:false},
+    {t:"Memorable",d:"Leaving an impression that lasts — people remember you for good reasons",g:false},
+    {t:"Magnanimous",d:"Generous in spirit, especially toward those who have wronged you",g:false},
+    {t:"Matchless",d:"There is no direct substitute for what you specifically bring",g:false},
+    {t:"Mesmerizing",d:"Holding attention effortlessly — your presence does that",g:false},
+    {t:"Modest",d:"Not needing the credit to know the work was real",g:false},
+    {t:"Measured",d:"Responding at the size the situation actually calls for",g:false},
+    {t:"Malleable",d:"Able to be shaped by experience without losing your core",g:false},
+    {t:"Map",d:"Doesn't walk the path for you, just makes sure you don't have to guess",g:false},
+    {t:"Mortar",d:"The unglamorous material that holds the visible bricks together",g:false},
+    {t:"Milestone",d:"A marker proving the distance already covered is real",g:false},
+    {t:"Moth",d:"Drawn toward the light even when it's risky, because darkness isn't the answer either",g:false},
+    {t:"Mule",d:"Stubborn in exactly the useful way — won't be pushed past what's safe",g:false},
+    {t:"Monarch butterfly",d:"Migrates thousands of miles on a route it's never flown before",g:false},
+    {t:"Malala Yousafzai",d:"Kept advocating for girls' education after surviving an attack meant to silence her",g:false},
+    {t:"Maya Angelou",d:"Turned early trauma into some of the most widely read writing of the century",g:false},
+    {t:"Michelangelo",d:"Spent years on his back painting a ceiling most people just glance at",g:false},
+    {t:"Muhammad Ali",d:"Declared himself the greatest before anyone else agreed, and then backed it up",g:false},
+    {t:"Mother Teresa",d:"Chose to work directly with the poorest, most overlooked people in Calcutta",g:false},
+    {t:"Mahatma Gandhi",d:"Led a movement for independence built entirely on nonviolent resistance",g:false},
+    {t:"\"Make hay while the sun shines.\"",d:"Act on an opportunity while the conditions actually favor it",g:false},
+    {t:"\"Mind over matter.\"",d:"Mental discipline can carry you past what the body alone would allow",g:false},
+    {t:"\"Measure twice, cut once.\"",d:"Careful preparation prevents costly, irreversible mistakes",g:false},
+    {t:"Mindfulness",d:"Paying attention to the present moment without judging it",g:true},
+    {t:"Muscle memory",d:"A physical skill so repeated it runs automatically, without conscious thought",g:true},
+    {t:"Metacognition",d:"Thinking about your own thinking — noticing the pattern, not just living inside it",g:true},
+    {t:"Magma",d:"under the surface, unseen, is what eventually becomes new land. Pressure below producing what's built above",g:false},
+    {t:"Mycelium",d:"the underground fungal network connecting entire forests, sharing resources between trees that never touch. Invisible interconnection",g:false},
+    {t:"Meander",d:"a river's bend, formed by resistance, that makes the path longer but the landscape richer. Detours that add value",g:false}
+  
+  ],
+  N:[
+    {t:"Noble",d:"Elevated above petty concerns — operating from high ground",g:false},
+    {t:"Nimble",d:"Light, rapid, effortless adaptation — both physical and cognitive",g:false},
+    {t:"Nuanced",d:"Seeing the spectrum between extremes — rejecting reactive binaries",g:false},
+    {t:"Navigable",d:"Clear, unobstructed, ready for forward movement",g:false},
+    {t:"Numinous",d:"The presence of something awe-inspiring and real within you",g:false},
+    {t:"Nascent",d:"Freshly emerging — full of raw potential, untainted by old scripts",g:false},
+    {t:"Nest",d:"Safe, built with intention, warm — the body's earned resting state",g:false},
+    {t:"Night sky",d:"Vast, ordered, quietly magnificent — the opposite of chaos",g:false},
+    {t:"New moon",d:"The beginning that doesn't announce itself — trust the cycle",g:false},
+    {t:"Nightingale",d:"Sings in the dark — the capacity to generate beauty inside difficulty",g:false},
+    {t:"Nourished",d:"Fed — by practice, by rest, by honest connection",g:false},
+    {t:"Noticed",d:"Seen — by the self, by the work, by another",g:false},
+    {t:"Necessary",d:"Not optional — this work is required, not supplemental",g:false},
+    {t:"Non-judgmental",d:"The stance that makes honest self-assessment possible",g:false},
+    {t:"Not broken — adapted",d:"The single most important reframe in the program",g:false},
+    {t:"The North Star",d:"The unmoving reference point — direction when all other landmarks are dark",g:false},
+    {t:"New Lease on Life",d:"A structural reset — the old ledger cleared, fresh execution begins",g:false},
+    {t:"Navigate by the target not by the weather",d:"Environmental variance has no vote in the trajectory",g:false},
+    {t:"Newton",d:"Patient observation revealing the laws beneath apparent chaos — the structure was always there",g:false},
+    {t:"The Navigator",d:"Master of maps, stars, and currents — determines the vector through uncharted water",g:false},
+    {t:"The Nurturer",d:"Protects and cultivates developing assets until they are strong enough to stand alone",g:false},
+    {t:"Neuroplasticity",d:"The brain's proven ability to rewire itself at any age — the scientific foundation of this entire program",g:true},
+    {t:"Neural Pathway",d:"The route a signal travels — worn smooth through repetition, built through practice",g:true},
+    {t:"Nurtured",d:"Cared for and tended to — you deserve this and you are receiving it",g:false},
+    {t:"Nurturing",d:"Naturally caring for what is growing — including yourself",g:false},
+    {t:"Notable",d:"Worthy of attention and recognition — standing out in the right ways",g:false},
+    {t:"Noteworthy",d:"Deserving notice — what you're doing matters and people see it",g:false},
+    {t:"Nourishing",d:"Providing what is genuinely needed — to yourself and others",g:false},
+    {t:"Nonpareil",d:"Having no match or equal — one of a kind in the best sense",g:false},
+    {t:"Novel",d:"New and original — you bring something that wasn't here before",g:false},
+    {t:"Natural-born",d:"Carrying gifts that were always in you, waiting for the conditions",g:false},
+    {t:"Networked",d:"Connected in meaningful ways — not isolated, not alone",g:false},
+    {t:"Neat",d:"Organized and considered — order coming from inside, not fear",g:false},
+    {t:"Nimble-minded",d:"Quick and agile in thought — the brain is moving well",g:false},
+    {t:"Noble-hearted",d:"Operating from genuine goodness — this is a character trait, not a performance",g:false},
+    {t:"Normalized",d:"Treating yourself as a regular person worthy of regular good things",g:false},
+    {t:"Needed",d:"Your presence is not optional — it is required and it matters",g:false},
+    {t:"Neutral",d:"Not adding heat to a situation that already has enough",g:false},
+    {t:"Non-reactive",d:"Choosing the response instead of being run by the first impulse",g:false},
+    {t:"North star",d:"Doesn't move — everything else gets oriented around it",g:false},
+    {t:"Net",d:"Catches what would otherwise be lost",g:false},
+    {t:"Nib",d:"The exact point where intention becomes ink on the page",g:false},
+    {t:"Narwhal",d:"Unusual-looking and perfectly adapted to a world most things can't survive in",g:false},
+    {t:"Nelson Mandela",d:"Emerged from 27 years in prison choosing reconciliation over revenge",g:false},
+    {t:"Nikola Tesla",d:"Imagined technologies decades before the world had the means to build them",g:false},
+    {t:"Neil Armstrong",d:"Took the first human step on another world and stayed characteristically humble about it",g:false},
+    {t:"Nefertiti",d:"Ruled alongside her husband with visible, documented political power",g:false},
+    {t:"\"Necessity is the mother of invention.\"",d:"Real constraints are often what force the most creative solutions",g:false},
+    {t:"\"No pain, no gain.\"",d:"Meaningful progress usually requires going through some real discomfort",g:false},
+    {t:"\"Nothing ventured, nothing gained.\"",d:"Without taking the risk, there's no chance of the reward either",g:false},
+    {t:"Nervous system regulation",d:"The ongoing process of keeping the nervous system within a manageable range",g:true},
+    {t:"Nautilus",d:"builds each new chamber larger than the last, never discarding the old ones. Growth that keeps its history intact",g:false},
+    {t:"Nerve",d:"carries signal precisely because it's a living conduit, not a barrier. Sensitivity as function, not flaw",g:false}
+  
+  ],
+  O:[
+    {t:"Open",d:"Available — to sensation, to change, to what's actually happening",g:false},
+    {t:"Okay",d:"The honest baseline — not performing wellness, not drowning",g:false},
+    {t:"Oriented",d:"I know where I am — this is the beginning of every navigation",g:false},
+    {t:"On track",d:"Confirmed direction — the current position doesn't have to be the destination",g:false},
+    {t:"Original",d:"Not a copy of the expected version — the actual self",g:false},
+    {t:"Owned",d:"Claimed — the experience, the progress, the body",g:false},
+    {t:"On purpose",d:"Nothing about this is accidental — deliberate movement",g:false},
+    {t:"On my way",d:"Confirmed trajectory — arrival is not required for this to be true",g:false},
+    {t:"Objective",d:"Seeing clearly without distortion — data over narrative",g:false},
+    {t:"Oak",d:"Ancient, patient — root system as wide and deep as the canopy above",g:false},
+    {t:"Ocean",d:"Vast, rhythmic, self-regulating — moves without being managed",g:false},
+    {t:"Open field",d:"Visibility, space, no walls — the nervous system exhaling",g:false},
+    {t:"Orbit",d:"Consistent, unhurried, returning — the pattern that holds without effort",g:false},
+    {t:"Out of the pillow fort",d:"Moving from self-protection into chosen engagement",g:false},
+    {t:"On the mend",d:"Active recovery — not finished, but moving in the right direction",g:false},
+    {t:"One breath at a time",d:"The only unit that is always available",g:false},
+    {t:"One day at a time",d:"The manageable increment — not the year, not the decade",g:false},
+    {t:"Okay with where I am",d:"The pause before the next step — neither denial nor despair",g:false},
+    {t:"Odysseus",d:"Endurance through the long way home — the arrival was always certain",g:false},
+    {t:"Ovid",d:"Transformation as the fundamental law — everything changes, nothing is permanent",g:false},
+    {t:"Oxytocin",d:"The brain's safety and bonding chemical — produced by regulation and genuine connection",g:true},
+    {t:"Occipital Lobe",d:"The brain's visual processing center — directly engaged by tracking and bilateral exercises",g:true},
+    {t:"Outstanding",d:"Exceptionally good — above and beyond what the baseline asked for",g:false},
+    {t:"Outgoing",d:"Warm and open with others — the nervous system reaching out",g:false},
+    {t:"Optimistic",d:"Genuinely choosing the trajectory that includes a better outcome",g:false},
+    {t:"Open-minded",d:"Willing to consider what you haven't considered before",g:false},
+    {t:"Overcoming",d:"In the active process of surpassing what held you — it's working",g:false},
+    {t:"Outspoken",d:"Frank and clear — your voice takes up the space it deserves",g:false},
+    {t:"Observant",d:"Noticing what's actually happening — the perception is sharp",g:false},
+    {t:"One-of-a-kind",d:"No direct equivalent exists — there is only one of you",g:false},
+    {t:"Openhearted",d:"Genuinely available to connection — the armor is coming off",g:false},
+    {t:"Overflowing",d:"More than enough inside — the capacity is greater than the container",g:false},
+    {t:"Outright",d:"Completely and thoroughly — no half-measures, no hedging",g:false},
+    {t:"Organic",d:"Natural and unforced — this is who you actually are",g:false},
+    {t:"Orderly",d:"Clear and considered — inner order producing outer calm",g:false},
+    {t:"Outperforming",d:"Exceeding what the old story said was possible for you",g:false},
+    {t:"Obvious",d:"Your gifts are plain to see — even if you're the last to notice",g:false},
+    {t:"Omnipresent",d:"Your impact reaches further than your physical presence",g:false},
+    {t:"Oar",d:"Small, repeated effort that actually moves something large",g:false},
+    {t:"Oasis",d:"Proof that relief exists even in the middle of a hard stretch",g:false},
+    {t:"Outpost",d:"A foothold established before the rest of the ground is secure",g:false},
+    {t:"Owl",d:"Sees clearly in conditions where almost nothing else can",g:false},
+    {t:"Otter",d:"Playful and highly capable at the same time — one doesn't cancel the other",g:false},
+    {t:"Ox",d:"Slow, deliberate, and able to pull loads nothing fast could move",g:false},
+    {t:"Octavia Butler",d:"Wrote science fiction that took race, power, and survival seriously before the genre did",g:false},
+    {t:"Oprah Winfrey",d:"Built a media empire from a difficult childhood, one honest conversation at a time",g:false},
+    {t:"Otto von Bismarck",d:"United a fractured set of states into a single functioning nation",g:false},
+    {t:"\"Out of the frying pan, into the fire.\"",d:"Escaping one hard situation only to land in a harder one",g:false},
+    {t:"\"Once bitten, twice shy.\"",d:"A painful experience makes you more careful the next time around",g:false},
+    {t:"\"Onward and upward.\"",d:"Keep moving forward, regardless of what just happened",g:false},
+    {t:"Overload (training principle)",d:"Applying a demand slightly beyond current capacity so the capacity itself grows",g:true},
+    {t:"Orientation (grounding technique)",d:"Using the senses to locate yourself accurately in the present environment",g:true},
+    {t:"Obsidian",d:"volcanic glass, formed by rapid cooling, sharp enough for surgical use. Something forged in extremity becomes precise",g:false},
+    {t:"Oyster",d:"responds to an irritant by coating it in layers until it becomes a pearl. Irritation converted into value, over time",g:false},
+    {t:"Overwintering",d:"surviving the coldest season by conserving, not fighting. Endurance through conservation",g:false}
+  
+  ],
+  P:[
+    {t:"Present",d:"Here, in this moment — not managed from a distance",g:false},
+    {t:"Patient",d:"The practice of trusting the timeline",g:false},
+    {t:"Practiced",d:"Repetition has built something real — this is not day one anymore",g:false},
+    {t:"Protected",d:"The system has boundaries that hold",g:false},
+    {t:"Purposeful",d:"Connected to a reason that extends beyond the moment",g:false},
+    {t:"Placed",d:"Located — the body knows where it is",g:false},
+    {t:"Proven",d:"The track record exists — this has worked before",g:false},
+    {t:"Peaceful",d:"Not the absence of difficulty — the presence of internal order",g:false},
+    {t:"Persistent",d:"Still in it — the most underrated quality in nervous system work",g:false},
+    {t:"Precise",d:"Accurate — the signal going exactly where it needs to go",g:false},
+    {t:"Poised",d:"Ready without being braced — the difference between preparation and tension",g:false},
+    {t:"Pine",d:"Evergreen — doesn't shed its identity in winter",g:false},
+    {t:"Petrichor",d:"The smell of rain on dry earth — the body recognizing relief before the mind names it",g:false},
+    {t:"Polaris",d:"The fixed point everything else rotates around — the anchor in the sky",g:false},
+    {t:"Putting in the reps",d:"Not glamorous — the actual mechanism of change",g:false},
+    {t:"Permission granted",d:"The self-authorization that regulation sometimes requires to hear",g:false},
+    {t:"Paying attention",d:"The prerequisite for everything else in this program",g:false},
+    {t:"Progressive",d:"Each session builds on the last — the architecture is cumulative",g:false},
+    {t:"Present in my body",d:"Not dissociated — actually here, weight in the body",g:false},
+    {t:"Putting myself first isn't selfish",d:"The reframe that makes sustainable practice possible",g:false},
+    {t:"Plato",d:"The examined life as the only real life — self-knowledge as foundation",g:false},
+    {t:"Pythagoras",d:"The hidden order beneath everything — pattern before proof",g:false},
+    {t:"Pema Chödrön",d:"Groundlessness as the actual ground — the teaching that discomfort is navigable",g:false},
+    {t:"Polyvagal Theory",d:"Stephen Porges' map of how the nervous system navigates safety and threat — the science under this program",g:true},
+    {t:"Parasympathetic nervous system",d:"Rest and digest — the state this program is actively building toward",g:true},
+    {t:"Proprioception",d:"The body's sense of its own position in space — sharpened by balance and bilateral work",g:true},
+    {t:"Passionate",d:"Deeply committed to what matters — the feeling is real and it's yours",g:false},
+    {t:"Perceptive",d:"Seeing what others miss — the intuition is accurate",g:false},
+    {t:"Persevering",d:"Continuing through difficulty — not because it's easy, because it's worth it",g:false},
+    {t:"Pioneering",d:"Going first and breaking new ground — including inside yourself",g:false},
+    {t:"Playful",d:"Lightness returning — one of the most reliable signs of healing",g:false},
+    {t:"Plentiful",d:"More than enough — the scarcity story is not the whole story",g:false},
+    {t:"Potent",d:"Powerful and effective — your impact is real",g:false},
+    {t:"Powerful",d:"Genuinely strong in the ways that actually matter",g:false},
+    {t:"Pragmatic",d:"Practical and effective — working with what's actually there",g:false},
+    {t:"Productive",d:"Generating real output — the work is building something",g:false},
+    {t:"Profound",d:"Deep and meaningful — you don't run shallow",g:false},
+    {t:"Prolific",d:"Producing abundantly when the conditions support it",g:false},
+    {t:"Proud",d:"Appropriately owning your own worth — this is allowed",g:false},
+    {t:"Prudent",d:"Wise and careful — knowing when to move and when to wait",g:false},
+    {t:"Praiseworthy",d:"Genuinely deserving of recognition — including from yourself",g:false},
+    {t:"Precious",d:"Of great value and worth protecting — this applies to you",g:false},
+    {t:"Principled",d:"Operating from genuine values, not borrowed fear",g:false},
+    {t:"Proactive",d:"Acting from intention rather than reacting to circumstances",g:false},
+    {t:"Prominent",d:"Standing out for the right reasons — your presence registers",g:false},
+    {t:"Pure-hearted",d:"Acting from genuine goodness, not performance or obligation",g:false},
+    {t:"Practical",d:"Solving for what actually works, not what sounds good",g:false},
+    {t:"Punctual",d:"Showing up when you said you would — a small, repeated form of respect",g:false},
+    {t:"Proficient",d:"Genuinely good at it, through practice, not luck",g:false},
+    {t:"Pillar",d:"Stands alone and still holds weight for the whole structure",g:false},
+    {t:"Plumb line",d:"Shows what's actually straight, regardless of what looks straight",g:false},
+    {t:"Path",d:"Worn in by repetition — proof this way has been walked before",g:false},
+    {t:"Pulse",d:"Steady evidence that the system is still alive and working",g:false},
+    {t:"Phoenix (mythical)",d:"Consumed entirely by its own fire, and rises again from what's left",g:false},
+    {t:"Penguin",d:"Awkward on land, completely at home once it's in its element",g:false},
+    {t:"Peregrine falcon",d:"The fastest animal alive in a dive, all that speed aimed with total precision",g:false},
+    {t:"Pablo Picasso",d:"Kept reinventing his own style instead of repeating what already worked",g:false},
+    {t:"Pericles",d:"Led Athens through its cultural high point, valuing public debate and the arts",g:false},
+    {t:"Princess Diana",d:"Used her public platform to sit with people the world preferred to ignore",g:false},
+    {t:"Paul Robeson",d:"An artist and activist who lost work and passport for refusing to stay silent",g:false},
+    {t:"Pocahontas",d:"Navigated between two colliding worlds as a translator and intermediary",g:false},
+    {t:"Peter the Great",d:"Modernized an entire nation by traveling to learn the skills himself first",g:false},
+    {t:"\"Practice makes perfect.\"",d:"Repetition is what actually builds real skill over time",g:false},
+    {t:"\"Patience is a virtue.\"",d:"The ability to wait well is itself a strength worth having",g:false},
+    {t:"\"Pick your battles.\"",d:"Not every disagreement is worth the energy it would take to fight",g:false},
+    {t:"\"Put your best foot forward.\"",d:"Present the strongest, most genuine version of yourself",g:false},
+    {t:"Perseverance",d:"Continued effort despite difficulty or delay",g:true},
+    {t:"Presence",d:"Fully occupying the current moment instead of the past or the anticipated future",g:true},
+    {t:"Pearl",d:"an irritant, layered over repeatedly until it becomes something valuable. Discomfort, transformed by patience",g:false},
+    {t:"Pressure point",d:"the exact place where applied force produces the most change. Precision over brute force",g:false},
+    {t:"Permafrost",d:"frozen ground holding enormous stores of carbon and history, stable until disturbed. What's held steady over time carries weight",g:false},
+    {t:"Phoenix",d:"rises specifically from its own ashes. Renewal built from remains, not despite them",g:false},
+    {t:"Prism",d:"takes a single beam of light and reveals it was always made of many colors. Complexity revealed, not created",g:false}
+  
+  ],
+  Q:[
+    {t:"Quiet enough",d:"Not silent — just below the threshold where the signal can finally be heard",g:false},
+    {t:"Quality",d:"The standard that replaces quantity — one real session over ten distracted ones",g:false},
+    {t:"Quick to recover",d:"The marker of a regulated system — not the absence of disruption but the speed of return",g:false},
+    {t:"Questioning well",d:"Curiosity without attack — the stance that makes honest self-assessment possible",g:false},
+    {t:"Queued and ready",d:"Prepared, positioned, not forcing — the regulated ready state",g:false},
+    {t:"Quietly capable",d:"Strength that doesn't announce itself — the most durable kind",g:false},
+    {t:"Quietly sovereign",d:"Authority that doesn't require acknowledgment to be real",g:false},
+    {t:"Quartz",d:"Clear, structured, ancient — formed under pressure into something useful",g:false},
+    {t:"Quiet water",d:"The surface after the storm — what regulation actually looks like",g:false},
+    {t:"Quill",d:"Deliberate mark-making — every stroke chosen, nothing accidental",g:false},
+    {t:"Quietude",d:"The state in which the body can finally hear itself",g:false},
+    {t:"Quick to forgive myself",d:"The practice that keeps the work sustainable long-term",g:false},
+    {t:"Questioning the old story",d:"Not hostile — genuinely asking if it's still true",g:false},
+    {t:"Quiet inside",d:"The signal that regulation is working",g:false},
+    {t:"Qoheleth",d:"Author of Ecclesiastes — there is a season for everything, and this season will change",g:false},
+    {t:"Quetzalcoatl",d:"The feathered serpent — earth and sky unified, body and mind as one integrated system",g:false},
+    {t:"Quiet Mind",d:"The neurological state produced when the default mode network settles — what regulation feels like from the inside",g:true},
+    {t:"Quick-witted",d:"Sharp and fast in thought — the mind is moving well",g:false},
+    {t:"Qualified",d:"Having exactly what it takes — the credentials are lived, not printed",g:false},
+    {t:"Quick",d:"Responsive and alive — not sluggish, not numb",g:false},
+    {t:"Quintessential",d:"The purest expression of your best self — this is actually you",g:false},
+    {t:"Quirky",d:"Uniquely yourself in ways that are genuinely worth celebrating",g:false},
+    {t:"Questing",d:"Actively seeking — not passive, not waiting for someone to hand it over",g:false},
+    {t:"Quick-healing",d:"The system is returning faster than before — the work is compounding",g:false},
+    {t:"Quiet-strong",d:"Powerful without needing to announce it — the most durable kind",g:false},
+    {t:"Quickened",d:"Alive, alert, awake — something is coming back online",g:false},
+    {t:"Quenched",d:"Satisfied, full — the need has actually been met",g:false},
+    {t:"Quiet-strengthed",d:"Powerful without needing to announce it",g:false},
+    {t:"Quick-thinking",d:"Finding the right move fast, under real pressure",g:false},
+    {t:"Quilt",d:"Made from scraps, stitched into something warm and whole",g:false},
+    {t:"Quarry",d:"Where the raw material gets pulled out before it becomes anything useful",g:false},
+    {t:"Quail",d:"Small and easily underestimated, quick to cover ground when it needs to",g:false},
+    {t:"Quokka",d:"Approaches difficulty with a disposition that stays open, not guarded",g:false},
+    {t:"Queen Elizabeth I",d:"Ruled alone for decades in a world that assumed she needed a husband to do it",g:false},
+    {t:"Queen Nzinga",d:"Negotiated and fought for decades to keep her kingdom sovereign against colonizers",g:false},
+    {t:"Quintus (Stoic references)",d:"A recurring name in Stoic writing tied to steady, practical reasoning under pressure",g:false},
+    {t:"\"Quality over quantity.\"",d:"Doing fewer things well outweighs doing many things poorly",g:false},
+    {t:"\"Quiet the mind, hear the truth.\"",d:"Clarity usually shows up once the internal noise settles",g:false},
+    {t:"Quiescence",d:"A state of stillness and quiet, not asleep, but at rest",g:true},
+    {t:"Quiet",d:"the condition required for most healing, growth, and root systems to establish. Stillness as active, not empty",g:false}
+  
+  ],
+  R:[
+    {t:"Resolute",d:"The tracking path has been decided — no longer up for negotiation with the internal critic",g:false},
+    {t:"Radical Responsibility",d:"Total ownership of current state and forward trajectory, independent of external variables",g:false},
+    {t:"Robustness",d:"Maintaining performance standards under variable, high-stress conditions without breakdown",g:false},
+    {t:"Rectified",d:"Chaotic energy converted into a single directed current — voltage flowing toward execution",g:false},
+    {t:"Rational",d:"Stripped of distortion — operating on verifiable facts",g:false},
+    {t:"Radiant",d:"Self-generating core energy that commands whatever space it occupies",g:false},
+    {t:"Regal",d:"Moving with dignified composure that implicitly commands respect",g:false},
+    {t:"Receptive",d:"The capacity to absorb data without immediate emotional defense",g:false},
+    {t:"Refined",d:"Stripped of excess — polished to pure essence",g:false},
+    {t:"Resplendent",d:"Glowing and completely unbothered by small surroundings",g:false},
+    {t:"Restful",d:"Anchored in quietude so profound it stabilizes others nearby",g:false},
+    {t:"Reverent",d:"Profound respect for deep truths and the weight of personal honor",g:false},
+    {t:"Rain after drought",d:"Relief the body recognizes before the mind names it",g:false},
+    {t:"River delta",d:"Finds its way regardless of the obstacle — the water always arrives",g:false},
+    {t:"Redwood",d:"Older than memory, fire-resistant, unbothered by centuries of weather",g:false},
+    {t:"Root system",d:"What holds everything up — often invisible, always essential",g:false},
+    {t:"Repair in progress",d:"Active recovery — the sign that the work is working",g:false},
+    {t:"Reclaiming ground",d:"Taking back what was always yours",g:false},
+    {t:"Returning to myself",d:"The nervous system finding its own address again",g:false},
+    {t:"Rewired",d:"Past tense — the circuit is different now",g:false},
+    {t:"Rest is productive",d:"The reframe the nervous system needs most",g:false},
+    {t:"Righting the Ship",d:"Deploying stabilization the moment the internal monitor detects a tilt",g:false},
+    {t:"Run Your Own Race",d:"Complete immunity to external pacing, metrics, or validation",g:false},
+    {t:"Rooted Like an Oak",d:"External forces move the branches — the core is unmoved",g:false},
+    {t:"Reaping the Harvest",d:"The season of claiming what long-term cultivation has built",g:false},
+    {t:"Rising from the Ashes",d:"Complete renewal — the destruction of legacy state as fuel for the new build",g:false},
+    {t:"Rumi",d:"The wound is where the light enters — the most precise description of this work",g:false},
+    {t:"Rosa Parks",d:"Stillness as the most powerful form of resistance — internal authority",g:false},
+    {t:"The Regulator",d:"Internal supervisor — stabilizes, manages voltage spikes, maintains the baseline",g:false},
+    {t:"The Restorer",d:"Takes what has been neglected and brings it back to its original power",g:false},
+    {t:"The Ranger",d:"Rugged, self-sufficient — capable of thriving completely independent of external supply",g:false},
+    {t:"Regulation",d:"Deliberate, conscious command over biological and emotional states — from reactive to proactive",g:true},
+    {t:"Recalibration",d:"A systematic pause executed to clear internal interference and realign with intentional identity",g:true},
+    {t:"Re-myelination",d:"The structural reinforcement of neural pathways — the physical result of consistent practice",g:true},
+    {t:"Reticular Activating System",d:"The brain's attention filter — trains toward what you repeatedly practice noticing",g:true},
+    {t:"Right hemisphere",d:"The spatial, emotional, intuitive brain — what the nondominant hand directly activates",g:true},
+    {t:"Remarkable",d:"Genuinely worth remarking on — this is not flattery, it's accurate",g:false},
+    {t:"Resourceful",d:"Finding the way when the way isn't obvious",g:false},
+    {t:"Respected",d:"Earning genuine regard from others — and from yourself",g:false},
+    {t:"Responsible",d:"Owning your part without owning what was never yours",g:false},
+    {t:"Revitalized",d:"Energy returning, the system coming back online",g:false},
+    {t:"Righteous",d:"Operating from genuine moral clarity — not performance, conviction",g:false},
+    {t:"Rugged",d:"Capable of enduring real conditions — tested and still standing",g:false},
+    {t:"Regenerating",d:"New growth happening — the cells and the circuits are rebuilding",g:false},
+    {t:"Renewed",d:"Something has been restored — this is the point of the work",g:false},
+    {t:"Replenished",d:"Filled back up — the reserves are returning",g:false},
+    {t:"Restored",d:"Brought back to original power — the restorer did their job",g:false},
+    {t:"Revelatory",d:"What you're uncovering about yourself is genuinely surprising and real",g:false},
+    {t:"Rock-solid",d:"Dependable, unshakeable at the core — the foundation holds",g:false},
+    {t:"Ripe",d:"Ready — the conditions have been met and the timing is right",g:false},
+    {t:"Rare",d:"Not common — what you are and what you carry is genuinely uncommon",g:false},
+    {t:"Ravishing",d:"Striking in a way that stops people — your presence does that",g:false},
+    {t:"Rightful",d:"Belonging where you are — you have every right to be here",g:false},
+    {t:"Rising",d:"In upward motion — the trajectory is confirmed",g:false},
+    {t:"Resilient",d:"Bending under real weight and coming back",g:false},
+    {t:"Reliable",d:"The thing people can build a plan around, because it's you",g:false},
+    {t:"Rigorous",d:"Holding a real standard, especially with yourself",g:false},
+    {t:"Robust",d:"Built to take a hit and keep functioning",g:false},
+    {t:"Reflective",d:"Willing to actually look back at what happened, not just move past it",g:false},
+    {t:"Respectful",d:"Treating people's boundaries as real, even when inconvenient",g:false},
+    {t:"Restrained",d:"Choosing not to say or do the thing you have every right to",g:false},
+    {t:"Ready",d:"Prepared for what's coming, not scrambling when it arrives",g:false},
+    {t:"Rope",d:"Braided strands, each thin alone, strong enough together to hold real weight",g:false},
+    {t:"Rudder",d:"Small relative to the ship, but what actually steers it",g:false},
+    {t:"Ruins",d:"What's left standing after everything else fell — evidence, not failure",g:false},
+    {t:"Raven",d:"Highly intelligent, adaptable, and often misjudged before it's understood",g:false},
+    {t:"Rhino",d:"Thick-skinned in the literal sense — protected without needing to be aggressive",g:false},
+    {t:"Robin",d:"One of the first to sing again after the hardest season passes",g:false},
+    {t:"Ruth Bader Ginsburg",d:"Argued case after case for equal treatment before she ever sat on the bench that decided them",g:false},
+    {t:"Ramses II",d:"Ruled for over sixty years and built monuments meant to outlast memory itself",g:false},
+    {t:"Rembrandt",d:"Painted himself honestly, again and again, through every stage of his life",g:false},
+    {t:"Rachel Carson",d:"Published research that reshaped environmental policy against major industry pushback",g:false},
+    {t:"\"Rome wasn't built in a day.\"",d:"Anything substantial takes real time to build properly",g:false},
+    {t:"\"Rise to the occasion.\"",d:"Meet a difficult moment with more than your usual effort",g:false},
+    {t:"\"Roll with the punches.\"",d:"Absorb setbacks and adapt instead of being knocked flat by them",g:false},
+    {t:"\"Ride it out.\"",d:"Stay steady through a hard stretch rather than reacting impulsively",g:false},
+    {t:"Regulation (nervous system)",d:"The nervous system's ability to return to a manageable baseline after activation",g:true},
+    {t:"Resilience (clinical definition)",d:"The capacity to adapt well and recover functioning after adversity",g:true},
+    {t:"Reframing",d:"Changing the frame around an experience to change what it means without changing the facts",g:true},
+    {t:"Rust",d:"proof of exposure and time; some structures are treated to rust on purpose because it protects what's underneath. A weathered exterior can be the protection, not the damage",g:false},
+    {t:"River stone",d:"smoothed entirely by repeated friction over time. Shape formed by duration, not force",g:false},
+    {t:"Regeneration",d:"some organisms regrow entire limbs; the capacity was always there. Latent capacity for repair",g:false},
+    {t:"Ridge line",d:"the highest, most exposed point of terrain, and also the clearest vantage. Exposure and perspective, together",g:false}
+  
+  ],
+  S:[
+    {t:"Serene",d:"Clear and unruffled — immune to emotional weather",g:false},
+    {t:"Stalwart",d:"Physically and mentally dependable — completely resolute in allegiance to the work",g:false},
+    {t:"Sagacious",d:"Keen mental discernment and practical wisdom earned through experience",g:false},
+    {t:"Stately",d:"Grand, deliberate, elevated dignity in motion",g:false},
+    {t:"Sustained",d:"Maintaining output, presence, and energy without dropping standard",g:false},
+    {t:"Stoic",d:"Mastery over reaction — experiencing life's variables without allowing them to alter composure",g:false},
+    {t:"Sterling",d:"Thoroughly excellent, pure, and flawless in character",g:false},
+    {t:"Sequoia",d:"The largest living thing on earth — unhurried, ancient, and unconcerned with urgency",g:false},
+    {t:"Still water",d:"The surface that allows you to see clearly — what regulation produces",g:false},
+    {t:"Soil",d:"The medium where everything grows — rich, patient, essential, and invisible",g:false},
+    {t:"Sunrise",d:"The reset that comes regardless — reliable beyond personality or mood",g:false},
+    {t:"Stone",d:"Dense, cool, immovable — the body's experience of being truly grounded",g:false},
+    {t:"Shoreline",d:"Where different worlds meet — the edge that is also a boundary",g:false},
+    {t:"Snowpack",d:"Patient accumulation — the mountain storing what summer will need",g:false},
+    {t:"Safe",d:"The first requirement — the body opens when this is confirmed",g:false},
+    {t:"Settled",d:"The internal state after the storm — everything finding its place",g:false},
+    {t:"Seen",d:"Witnessed — by yourself first, then others",g:false},
+    {t:"Soft enough",d:"Not rigid — the flexibility that allows true strength",g:false},
+    {t:"Still here",d:"The most important data point in the log",g:false},
+    {t:"Strong enough",d:"Not maximum — sufficient for what's required right now",g:false},
+    {t:"System re-writing",d:"The active tense — happening now, one session at a time",g:false},
+    {t:"Standing by myself",d:"The practice that makes standing with others sustainable",g:false},
+    {t:"Steer into the Swell",d:"Meeting resistance head-on with full momentum — using the force to clear the obstacle",g:false},
+    {t:"Steady at the Helm",d:"Unyielding control of the tracking vector regardless of turbulence",g:false},
+    {t:"Setting the Line",d:"The boundary that isolates your resources from external drain",g:false},
+    {t:"Safe and Sound",d:"Complete, unassailable security — wholeness where no threat can reach",g:false},
+    {t:"The Stillness of the Desert",d:"Vast presence that cannot be hurried or altered by what passes through it",g:false},
+    {t:"Seneca",d:"The disciplined mind as the only real freedom — internal sovereignty over external circumstance",g:false},
+    {t:"Sitting Bull",d:"Inner authority that never required external validation — presence as power",g:false},
+    {t:"Siddhartha",d:"The path walked all the way through — not around, through",g:false},
+    {t:"The Sovereign",d:"Absolute commander of the internal domain — answers to no external legacy blueprint",g:false},
+    {t:"The Sculptor",d:"Looks at raw chaotic mass and chips away the dead weight to reveal the masterpiece within",g:false},
+    {t:"The Sage",d:"Repository of deep wisdom — moves slowly, sees clearly, speaks deliberately",g:false},
+    {t:"The Shepherd",d:"Protective, vigilant guardian — nourishes and ensures safety until strength develops",g:false},
+    {t:"The Sentry",d:"Perimeter monitor — intercepts external interference before it can trigger a surge",g:false},
+    {t:"Sovereignty",d:"Total self-ownership — biological, emotional, and cognitive autonomy",g:true},
+    {t:"Self-Regulation",d:"Independent capacity to balance neural energy without relying on environmental validation",g:true},
+    {t:"Stabilization",d:"The active, immediate reduction of system voltage during a surge — returning to ground baseline",g:true},
+    {t:"Somatic",d:"Relating to the body as the actual worksite — not metaphor, method",g:true},
+    {t:"Sympathetic nervous system",d:"Fight-flight-freeze-fawn — the survival states we are actively rewiring away from",g:true},
+    {t:"Synapse",d:"The gap between neurons where signals jump — what daily practice strengthens",g:true},
+    {t:"Sensitive",d:"Perceptive and attuned in the ways that genuinely matter — this is a superpower",g:false},
+    {t:"Sharp",d:"Quick, accurate, clear-thinking — the mind is working well",g:false},
+    {t:"Skilled",d:"Capable through practice — this was built, not handed to you",g:false},
+    {t:"Smart",d:"Intelligent in the ways that actually count",g:false},
+    {t:"Soulful",d:"Rich with depth and genuine feeling — you don't run shallow",g:false},
+    {t:"Special",d:"Distinct and irreplaceable — there is no direct substitute for you",g:false},
+    {t:"Spirited",d:"Alive with energy and character — the system has come back online",g:false},
+    {t:"Splendid",d:"Genuinely impressive — this is not an overstatement",g:false},
+    {t:"Stable",d:"A reliable, consistent presence — for yourself first, then others",g:false},
+    {t:"Steadfast",d:"Unwavering in what matters — not moved by what doesn't deserve to move you",g:false},
+    {t:"Strategic",d:"Thinking ahead and seeing the larger picture",g:false},
+    {t:"Strong",d:"Genuinely capable of carrying what this requires",g:false},
+    {t:"Stunning",d:"Arresting in presence — people notice when you walk in",g:false},
+    {t:"Supple",d:"Flexible without fragility — bends but does not break",g:false},
+    {t:"Sure",d:"Certain in the right ways — the ground under you holds",g:false},
+    {t:"Sincere",d:"Genuine, without hidden agenda — what you see is what is real",g:false},
+    {t:"Significant",d:"Your presence and impact actually and measurably matter",g:false},
+    {t:"Spectacular",d:"Beyond ordinary — genuinely remarkable by any honest measure",g:false},
+    {t:"Self-assured",d:"Grounded in your own worth without needing external confirmation",g:false},
+    {t:"Substantive",d:"Of real weight and depth — not surface, not performance",g:false},
+    {t:"Steady",d:"The baseline doesn't spike or crash with every event",g:false},
+    {t:"Skillful",d:"Competence built by repetition, not luck",g:false},
+    {t:"Studious",d:"Willing to actually learn the thing instead of guessing",g:false},
+    {t:"Sensible",d:"Choosing the option that will actually hold up",g:false},
+    {t:"Sturdy",d:"Built solid — not fragile under normal use",g:false},
+    {t:"Self-aware",d:"Able to see your own patterns clearly enough to name them",g:false},
+    {t:"Self-reliant",d:"Able to meet your own needs first, without that meaning alone forever",g:false},
+    {t:"Straightforward",d:"Saying what you mean, plainly",g:false},
+    {t:"Substantial",d:"There's real weight to it — not just appearance",g:false},
+    {t:"Sound",d:"Structurally solid — the reasoning, or the person, holds up",g:false},
+    {t:"Scaffold",d:"Temporary support that makes permanent work possible",g:false},
+    {t:"Seed",d:"Small, dormant, holding an entire future inside it",g:false},
+    {t:"Spine",d:"The central structure everything else attaches to and moves around",g:false},
+    {t:"Salmon",d:"Swims upstream, against the current, because that's where it needs to go",g:false},
+    {t:"Spider",d:"Builds something intricate from nothing but what it produces itself",g:false},
+    {t:"Swan",d:"Calm on the surface, working the whole time just beneath it",g:false},
+    {t:"Squirrel",d:"Prepares in advance for a season it hasn't reached yet",g:false},
+    {t:"Susan B. Anthony",d:"Was arrested for voting and kept organizing anyway",g:false},
+    {t:"Sojourner Truth",d:"Spoke plainly about the overlap of race and gender when almost no one else did",g:false},
+    {t:"Socrates",d:"Chose to keep asking honest questions even when it cost him his life",g:false},
+    {t:"Shakespeare",d:"Wrote characters so accurate to human nature they're still being staged centuries later",g:false},
+    {t:"Stephen Hawking",d:"Continued groundbreaking physics work for decades after losing the ability to speak unaided",g:false},
+    {t:"Sylvia Plath",d:"Wrote with unflinching precision about pain most people keep hidden",g:false},
+    {t:"\"Slow and steady wins the race.\"",d:"Consistent, sustainable effort outperforms short bursts of intensity",g:false},
+    {t:"\"Still waters run deep.\"",d:"A calm surface can conceal real depth and substance underneath",g:false},
+    {t:"\"Stand your ground.\"",d:"Hold your position even when there's pressure to give it up",g:false},
+    {t:"\"Sink or swim.\"",d:"A situation that forces real, immediate capability to show up",g:false},
+    {t:"\"Strike while the iron is hot.\"",d:"Act while conditions and timing are actually in your favor",g:false},
+    {t:"Somatic awareness",d:"Noticing physical sensation as a direct source of information",g:true},
+    {t:"Stress inoculation",d:"Building tolerance to stress gradually through manageable, repeated exposure",g:true},
+    {t:"Sand",d:"shaped grain by grain, by pressure and erosion over vast time. Individuality formed by shared forces",g:false},
+    {t:"Scar tissue",d:"often stronger than the original skin at that exact point. Repair that exceeds the original material",g:false},
+    {t:"Salt",d:"preserves, purifies, was once currency. Concentrated worth",g:false},
+    {t:"Silt",d:"carried downstream and deposited; makes floodplains the most fertile land on earth. What settles becomes what sustains",g:false},
+    {t:"Static",d:"signal that hasn't resolved yet, not necessarily broken. Unresolved isn't the same as failed",g:false}
+  
+  ],
+  T:[
+    {t:"Taut",d:"Perfectly tensioned — ready for immediate clean response",g:false},
+    {t:"Traceable",d:"Every metric backed by data — the critic's vague generalizations are powerless",g:false},
+    {t:"Tactical",d:"Operating in the immediate actionable present",g:false},
+    {t:"Tenacious",d:"The grip does not release until execution is complete",g:false},
+    {t:"Transcendent",d:"Above and entirely independent of historical limitations",g:false},
+    {t:"Tranquil",d:"Free from agitation in a way that commands authority",g:false},
+    {t:"Thorough",d:"Uncompromising attention — no system shortcutted",g:false},
+    {t:"Tempered",d:"Strengthened through real-world heat and pressure — tested, not theoretical",g:false},
+    {t:"Truthful",d:"Moving with absolute alignment with objective reality — zero self-delusion",g:false},
+    {t:"Tactful",d:"Skilled in managing interpersonal dynamics with precision and grace",g:false},
+    {t:"Timeless",d:"Unaffected by trends or temporary external opinions — enduring",g:false},
+    {t:"Tide",d:"Rhythmic, reliable, governed by something larger than daily urgency",g:false},
+    {t:"Timber",d:"Standing wood — patient, dense, load-bearing",g:false},
+    {t:"Thunderhead clearing",d:"The aftermath — air washed clean, visibility restored",g:false},
+    {t:"Tidal pool",d:"Small contained world, perfectly balanced — a microcosm of homeostasis",g:false},
+    {t:"Trickle charging",d:"Slow, consistent energy input — the model this program is built on",g:false},
+    {t:"Thawing",d:"The slow return of sensation after numbness — a sign the work is working",g:false},
+    {t:"This is working",d:"The evidence-based statement — look at the data",g:false},
+    {t:"The work is working",d:"Same statement, different emphasis — the practice, not just the result",g:false},
+    {t:"Tried and true",d:"Tested under real conditions — not theoretical",g:false},
+    {t:"Together",d:"Not alone in this — community as a nervous system resource",g:false},
+    {t:"Turning the Dial",d:"Fine-tuned adjustment of internal focus — precision over force",g:false},
+    {t:"True North Tracking",d:"Continuous check ensuring the system remains locked on its definitive target",g:false},
+    {t:"True Blue",d:"Unwavering, completely dependable — the ally that doesn't leave",g:false},
+    {t:"Turning the Tide",d:"The exact moment defensive struggle flips into unstoppable forward momentum",g:false},
+    {t:"Tower of Strength",d:"The asset others can seek shelter behind during a crisis",g:false},
+    {t:"Thich Nhat Hanh",d:"The breath as the return path — always available, requires nothing",g:false},
+    {t:"The Technician",d:"Isolates ground faults, replaces degraded wiring, ensures continuous connectivity",g:false},
+    {t:"The Transformer",d:"Forces terminal evolution of raw energy — survival reactions into creative execution",g:false},
+    {t:"The Trailblazer",d:"Breaks through convention to clear a new path where no one has gone before",g:false},
+    {t:"The Titan",d:"A figure of massive, monumental standing — a pillar of unyielding power",g:false},
+    {t:"The Tracker",d:"Analytical monitor — measures output, maps shifts, maintains calibration data",g:false},
+    {t:"Terminal Evolution",d:"The final upgrade — legacy program completely replaced, no dropping back to old reactive state",g:true},
+    {t:"Telemetry",d:"Clear, objective data gathered from monitoring the internal baseline — removes guesswork",g:true},
+    {t:"Threshold Management",d:"Knowing precise capacity limits and actively controlling internal load to prevent blowout",g:true},
+    {t:"Theta waves",d:"The slow brain state associated with deep rest and creativity — produced by rhythmic bilateral movement",g:true},
+    {t:"Thalamus",d:"The brain's central relay station — routes all incoming sensory signals to the right regions",g:true},
+    {t:"Talented",d:"Naturally gifted in ways that practice is now amplifying",g:false},
+    {t:"Tender",d:"Gentle and caring, especially with the most vulnerable parts of yourself",g:false},
+    {t:"Thoughtful",d:"Considering carefully before acting — this is a form of wisdom",g:false},
+    {t:"Thriving",d:"The system doing exactly what it does when the threat is removed",g:false},
+    {t:"Tireless",d:"Energy that keeps returning — the deep battery is charging",g:false},
+    {t:"Tolerant",d:"Patient with the process and with yourself — this makes the work possible",g:false},
+    {t:"Tough",d:"Capable of enduring real conditions — tested, not theoretical",g:false},
+    {t:"Triumphant",d:"Having come through something genuinely difficult — and you did come through",g:false},
+    {t:"Trustworthy",d:"Reliable and consistent — others can count on you, and so can you",g:false},
+    {t:"True",d:"Authentic and without distortion — operating from the real self",g:false},
+    {t:"Tremendous",d:"Impressively great — more than the ordinary measure allows",g:false},
+    {t:"Top-tier",d:"Among the best — in character, in effort, in what you bring",g:false},
+    {t:"Trailblazing",d:"Clearing a path where there wasn't one — including the one inside",g:false},
+    {t:"Transformative",d:"Your presence and work actually change what it touches",g:false},
+    {t:"Transparent",d:"Clear and honest — nothing hidden that doesn't need to be",g:false},
+    {t:"Treasured",d:"Of real value to the people who know you — and to yourself",g:false},
+    {t:"Time-tested",d:"Proven under real conditions over real time — the track record exists",g:false},
+    {t:"Temperate",d:"Moderate by choice, not by suppression",g:false},
+    {t:"Torch",d:"Portable light — carried, not fixed in one place",g:false},
+    {t:"Threshold",d:"The exact point where one state ends and another begins",g:false},
+    {t:"Tether",d:"Keeps connection without removing freedom to move",g:false},
+    {t:"Trellis",d:"Gives something growing a structure to climb, without growing it itself",g:false},
+    {t:"Tortoise",d:"Slow and steady turns out to be a legitimate strategy, not just a consolation",g:false},
+    {t:"Tiger",d:"Solitary strength, moving with total confidence and no need for an audience",g:false},
+    {t:"Tern",d:"Migrates farther than almost any other animal on earth, twice a year",g:false},
+    {t:"Thomas Edison",d:"Treated thousands of failed attempts as data, not defeat",g:false},
+    {t:"Tecumseh",d:"Tried to unite scattered nations into a single confederation to protect their land",g:false},
+    {t:"Toni Morrison",d:"Wrote the interior lives of Black Americans with a depth publishing had long ignored",g:false},
+    {t:"Theodore Roosevelt",d:"Went from a sickly childhood to physically remaking himself through sheer discipline",g:false},
+    {t:"Thurgood Marshall",d:"Argued Brown v. Board of Education before becoming the first Black Supreme Court justice",g:false},
+    {t:"Tenzing Norgay",d:"Reached the summit of Everest first alongside Hillary, and stayed largely humble about it",g:false},
+    {t:"\"The early bird catches the worm.\"",d:"Getting there first creates a real advantage",g:false},
+    {t:"\"Time heals all wounds.\"",d:"Given enough time, most pain does soften, even if it doesn't fully disappear",g:false},
+    {t:"\"Turn over a new leaf.\"",d:"Make a genuine, deliberate change in direction",g:false},
+    {t:"\"Tough it out.\"",d:"Push through a hard stretch rather than quitting partway",g:false},
+    {t:"\"The tortoise beat the hare.\"",d:"Consistency beats a faster but unsustainable pace",g:false},
+    {t:"Tolerance window",d:"The range of arousal within which a person can function and think clearly",g:true},
+    {t:"Titration",d:"Introducing something difficult in small, manageable doses rather than all at once",g:true},
+    {t:"Talon",d:"a grip built specifically for holding on under pressure. Precision strength",g:false},
+    {t:"Terracotta",d:"clay hardened by fire into something that lasts millennia. Fired into permanence",g:false},
+    {t:"Tributary",d:"a smaller stream feeding into something larger, rarely named on the map. Contribution that doesn't require recognition",g:false},
+    {t:"Tree ring",d:"a permanent, readable record of every year lived, hard and easy both visible in the same pattern. All of it counts, and all of it shows",g:false}
+  
+  ],
+  U:[
+    {t:"Upright",d:"Structural alignment — the spine as a statement of self-respect",g:false},
+    {t:"Unhurried",d:"Moving at the pace the nervous system can actually build on",g:false},
+    {t:"Understood",d:"Not alone in the experience — seen and comprehended",g:false},
+    {t:"Unfolding",d:"Process, not event — the slow reveal that cannot be forced",g:false},
+    {t:"Unguarded",d:"The capacity to be open — earned through practice, not demanded",g:false},
+    {t:"Useful",d:"Contributing — the satisfaction of genuine function",g:false},
+    {t:"Upward",d:"The confirmed direction — current position is not the final one",g:false},
+    {t:"Untangling",d:"The patient work of separating what got knotted",g:false},
+    {t:"Un-adapting",d:"Releasing survival patterns that no longer serve — the actual definition of healing",g:false},
+    {t:"Upstream",d:"Choosing the harder direction because it leads somewhere worth going",g:false},
+    {t:"Understory",d:"The ecosystem that thrives in shade beneath the canopy — growth in non-ideal conditions",g:false},
+    {t:"Uncharted",d:"Open, not empty — possibility that hasn't been mapped yet",g:false},
+    {t:"Undercurrent",d:"The steady force moving below the surface — what the regulated nervous system feels like",g:false},
+    {t:"Undone enough",d:"Soft enough to be worked — not collapsed, just available",g:false},
+    {t:"Unburdening",d:"Setting down what was never yours to carry permanently",g:false},
+    {t:"Used to think I was broken",d:"Past tense — the reframe already happened",g:false},
+    {t:"Unclenching",d:"The physical practice of releasing — jaw, hands, belly",g:false},
+    {t:"Ulysses",d:"The long way home is still home — endurance as a form of trust in arrival",g:false},
+    {t:"Ubuntu",d:"I am because we are — the nervous system is not designed for isolation",g:false},
+    {t:"Ultradian rhythm",d:"The body's natural 90-minute rest-activity cycle — what sustainable practice honors",g:true},
+    {t:"Unconscious competence",d:"The fourth stage of learning — when the skill disappears into the body and becomes automatic",g:true},
+    {t:"Unstoppable",d:"Momentum that builds and cannot be permanently reversed",g:false},
+    {t:"Unique",d:"One of a kind in ways that genuinely matter",g:false},
+    {t:"United",d:"Integrated and whole — not split between the old story and the new one",g:false},
+    {t:"Unwavering",d:"Holding steady on what matters — not moved by what doesn't deserve to move you",g:false},
+    {t:"Unyielding",d:"Holding the line on what is actually important",g:false},
+    {t:"Uplifting",d:"Raising the energy of everyone around you simply by being regulated",g:false},
+    {t:"Unlimited",d:"Capacity that exceeds what the old story claimed was possible",g:false},
+    {t:"Unshakeable",d:"The core holds regardless of what moves around it",g:false},
+    {t:"Unbeatable",d:"At the fundamental level, you cannot be permanently defeated",g:false},
+    {t:"Unleashed",d:"The full version of yourself coming forward — the real one",g:false},
+    {t:"Upstanding",d:"Living with genuine integrity — it shows",g:false},
+    {t:"Uncommon",d:"Rare, not ordinary — what you carry is genuinely uncommon",g:false},
+    {t:"Undeniable",d:"Your presence and impact cannot be dismissed or argued away",g:false},
+    {t:"Unbreakable",d:"The core was never destroyed — only the edges got worn",g:false},
+    {t:"Understanding",d:"Able to see why someone did what they did, without needing to excuse it",g:false},
+    {t:"Unassuming",d:"Doesn't need to be the center of the room to be effective",g:false},
+    {t:"Unshakable",d:"Doesn't move just because someone pushed",g:false},
+    {t:"Undaunted",d:"The size of the obstacle doesn't change the decision to try",g:false},
+    {t:"Unpretentious",d:"No performance required to be taken seriously",g:false},
+    {t:"Utility knife",d:"Small, practical, made for the job actually in front of you",g:false},
+    {t:"Umbrella",d:"Doesn't stop the storm, just makes standing in it survivable",g:false},
+    {t:"Urchin",d:"Soft underneath real protection, built to withstand a rough environment",g:false},
+    {t:"Ulysses S. Grant",d:"Led through the war's hardest campaigns, then wrote his memoirs while dying to provide for his family",g:false},
+    {t:"Unsinkable Molly Brown",d:"Helped row a lifeboat and pushed the crew to go back for more survivors",g:false},
+    {t:"Upton Sinclair",d:"Exposed industrial conditions so clearly it changed national food safety law",g:false},
+    {t:"\"United we stand.\"",d:"A group holds together and accomplishes more than any one person alone",g:false},
+    {t:"\"Under pressure, diamonds form.\"",d:"Real pressure, given time, can produce something valuable",g:false},
+    {t:"\"Up and at 'em.\"",d:"Get moving and meet the day directly",g:false},
+    {t:"Unconditioned response",d:"A reaction that happens automatically, without needing to be learned",g:true},
+    {t:"Underlying pattern",d:"The repeated structure beneath behavior that isn't obvious from any single instance",g:true},
+    {t:"Undertow",d:"the strongest current runs beneath the visible surface. What actually moves you is often unseen",g:false},
+    {t:"Umbra",d:"the darkest, most defined part of a shadow, precise rather than vague. Clarity, even in darkness",g:false}
+  
+  ],
+  V:[
+    {t:"Vital",d:"Fully alive — not just surviving, actually living",g:false},
+    {t:"Valid",d:"The experience is real and it counts — no external confirmation required",g:false},
+    {t:"Valued",d:"Worth investing in, worth protecting — this was always true",g:false},
+    {t:"Visible",d:"Seen, including by yourself — the first visibility that matters",g:false},
+    {t:"Versatile",d:"Adaptable without losing core — flexibility that doesn't compromise structure",g:false},
+    {t:"Voice-forward",d:"Speaking from the actual self rather than the defended one",g:false},
+    {t:"Vibrant",d:"Energized from the inside — not performed, generated",g:false},
+    {t:"Very much here",d:"Presence confirmed — not dissociated, not elsewhere",g:false},
+    {t:"Valued without earning it",d:"The premise, not the reward",g:false},
+    {t:"Valley",d:"Sheltered, fertile — ground that holds and grows what's planted",g:false},
+    {t:"Vine",d:"Grows toward light on any surface — direction without rigidity",g:false},
+    {t:"Viktor Frankl",d:"Meaning as the ultimate survival tool — found what no one could take away",g:false},
+    {t:"Ventral Vagal",d:"The safe social engagement state — the nervous system destination this program builds toward",g:true},
+    {t:"Vagus Nerve",d:"The longest nerve in the body — the parasympathetic highway that breath directly activates",g:true},
+    {t:"Valiant",d:"Brave and determined in the face of genuine difficulty",g:false},
+    {t:"Vigorous",d:"Strong, active, and full of energy — the system is running well",g:false},
+    {t:"Virtuous",d:"Operating with genuine high moral character — not performed, lived",g:false},
+    {t:"Visionary",d:"Seeing beyond the immediate to what is actually possible",g:false},
+    {t:"Vivacious",d:"Attractively lively and animated — the aliveness is returning",g:false},
+    {t:"Vivid",d:"Intensely present and full of color — not muted, not dim",g:false},
+    {t:"Vulnerable",d:"Open and authentic — this takes more courage than armor ever did",g:false},
+    {t:"Valuable",d:"Worth a great deal — to yourself and to the people around you",g:false},
+    {t:"Victorious",d:"Having already come through the hardest part — that counts",g:false},
+    {t:"Vanguard",d:"At the front of something genuinely new — including this",g:false},
+    {t:"Venerable",d:"Worthy of deep respect, earned through time and endurance",g:false},
+    {t:"Vocal",d:"Your voice takes up the space it deserves — and it should",g:false},
+    {t:"Validated",d:"Your experience is real, it counts, and it does not need external proof",g:false},
+    {t:"Verdant",d:"Green, alive, growing — the system coming into full season",g:false},
+    {t:"Vigilant",d:"Paying attention without living in a state of alarm",g:false},
+    {t:"Venturous",d:"Willing to go toward the unknown thing",g:false},
+    {t:"Vault",d:"Built specifically to keep what matters safe",g:false},
+    {t:"Vantage point",d:"Elevation enough to finally see the whole shape of it",g:false},
+    {t:"Vulture",d:"Misunderstood — actually essential to keeping the whole ecosystem clean",g:false},
+    {t:"Viper",d:"Still until it isn't — most of its power is in the restraint",g:false},
+    {t:"Vincent van Gogh",d:"Kept painting prolifically while barely selling a single piece in his lifetime",g:false},
+    {t:"Victor Hugo",d:"Wrote sweeping novels about justice, mercy, and the cost of a broken system",g:false},
+    {t:"Virginia Woolf",d:"Pioneered a new way of writing interior thought on the page",g:false},
+    {t:"Vera Wang",d:"Started her design career at 40 after her original dream, competitive skating, didn't work out",g:false},
+    {t:"\"Victory favors the prepared.\"",d:"Success tends to go to whoever did the work beforehand",g:false},
+    {t:"\"Variety is the spice of life.\"",d:"Range and difference make experience richer, not just comfort",g:false},
+    {t:"\"Vision without action is a daydream.\"",d:"An idea only becomes real once you actually act on it",g:false},
+    {t:"Vagal tone",d:"A measure of how efficiently the vagus nerve helps the body return to calm",g:true},
+    {t:"Validation (self-sourced)",d:"Confirming your own experience as real and legitimate without needing outside approval",g:true},
+    {t:"Vein",d:"a channel carrying what's necessary to the rest of the structure, often hidden. Circulation as quiet function",g:false},
+    {t:"Volcano (dormant)",d:"capacity for enormous force, currently stable, not the same as powerless. Latent strength",g:false},
+    {t:"Vessel",d:"its value defined by what it can hold and carry, not by its own shape alone.",g:false}
+  
+  ],
+  W:[
+    {t:"Whole",d:"Nothing missing, nothing broken off — complete as currently configured",g:false},
+    {t:"Willing",d:"Open without being pushed — choosing without being forced",g:false},
+    {t:"Worthy",d:"No earning required — the premise, not the conclusion",g:false},
+    {t:"Weathered",d:"Tested and still standing — this has a different quality than untested",g:false},
+    {t:"Woven in",d:"Part of the larger fabric — belonging at the structural level",g:false},
+    {t:"Wide awake",d:"Not numbing, not managed from a distance — actually present",g:false},
+    {t:"Wired right",d:"The circuits are doing what they were designed to do",g:false},
+    {t:"Well-anchored",d:"Grounded in something real — not white-knuckling, actually held",g:false},
+    {t:"Worth the work",d:"The investment is real and the return is real",g:false},
+    {t:"Watershed",d:"Everything eventually flows somewhere — the patient geography of progress",g:false},
+    {t:"Willow",d:"Bends dramatically in wind — the most flexible tree and the hardest to break",g:false},
+    {t:"Walt Whitman",d:"Contain multitudes — all of it is you, even the contradictions",g:false},
+    {t:"Wangari Maathai",d:"Restoration through small repeated acts — planted millions of trees one at a time",g:false},
+    {t:"Window of Tolerance",d:"The optimal zone between over and under arousal — where learning and regulation actually happen",g:true},
+    {t:"White matter",d:"The brain's communication highways — built by myelination, strengthened by consistent practice",g:true},
+    {t:"Warm",d:"Radiating genuine care — people feel it when you're in the room",g:false},
+    {t:"Welcoming",d:"Creating space for others to feel safe — because you feel safe first",g:false},
+    {t:"Well-rounded",d:"Capable across many dimensions — not narrow, not one-note",g:false},
+    {t:"Wise",d:"Genuine wisdom built through actual lived experience",g:false},
+    {t:"Wonderful",d:"Genuinely inspiring wonder in others — this is not an overstatement",g:false},
+    {t:"Wholehearted",d:"Fully committed, nothing held back — all the way in",g:false},
+    {t:"Well-equipped",d:"Having exactly what this moment requires",g:false},
+    {t:"Warm-hearted",d:"Genuinely kind at the core — not performed, structural",g:false},
+    {t:"Winning",d:"Succeeding in the ways that actually matter",g:false},
+    {t:"Well-versed",d:"Knowledgeable and capable — you know more than you track",g:false},
+    {t:"Wondrous",d:"Capable of experiencing and generating genuine wonder",g:false},
+    {t:"Well-loved",d:"Genuinely cared for — by yourself and by others",g:false},
+    {t:"Wholesome",d:"Good in a fundamental and uncomplicated way",g:false},
+    {t:"Well-spoken",d:"Your words land with weight and clarity",g:false},
+    {t:"Watchful",d:"Alert and caring — noticing what matters before it becomes a problem",g:false},
+    {t:"World-class",d:"Operating at the highest level of what you do",g:false},
+    {t:"Well-grounded",d:"Rooted enough that the wind doesn't take you with it",g:false},
+    {t:"Well-reasoned",d:"The conclusion actually follows from the evidence",g:false},
+    {t:"Watertight",d:"No gaps for the old story to leak back in through",g:false},
+    {t:"Wall",d:"Not always a barrier — sometimes the thing holding the roof up",g:false},
+    {t:"Well",d:"A source that keeps producing, drawn from again and again",g:false},
+    {t:"Wheel",d:"Converts effort into motion that keeps going after the push stops",g:false},
+    {t:"Wolf",d:"Belongs to a pack, and still capable of standing entirely alone",g:false},
+    {t:"Whale",d:"Enormous, and still moves with more grace than force",g:false},
+    {t:"Woodpecker",d:"Persistent, repeated effort aimed at exactly the same spot until it works",g:false},
+    {t:"Winston Churchill",d:"Rallied a country through its darkest stretch with nothing but resolve and rhetoric",g:false},
+    {t:"Wilma Rudolph",d:"Overcame childhood polio to become the fastest woman in the world",g:false},
+    {t:"William Wilberforce",d:"Spent decades in Parliament until the slave trade was finally abolished",g:false},
+    {t:"Woodrow Wilson",d:"Led the country through a world war and pushed for an international peace framework",g:false},
+    {t:"\"Where there's a will, there's a way.\"",d:"Genuine determination tends to find a path, even a difficult one",g:false},
+    {t:"\"When it rains, it pours.\"",d:"Hard things sometimes arrive together instead of one at a time",g:false},
+    {t:"\"Waste not, want not.\"",d:"Using what you have carefully means you're less likely to go without",g:false},
+    {t:"\"Weather the storm.\"",d:"Stay steady and get through a difficult period rather than being broken by it",g:false},
+    {t:"Neural wiring (changeable)",d:"The brain's physical connections, which continue to reorganize based on repeated use",g:true},
+    {t:"Wildfire (aftermath)",d:"some seeds only germinate after fire. Some growth needs the fire first",g:false},
+    {t:"Wick",d:"small, simple, but the exact mechanism that allows a flame to sustain itself. Function over spectacle",g:false},
+    {t:"Weathered wood",d:"grayed and worn on the outside, often the strongest, most stable material available. Wear as evidence of durability, not damage",g:false}
+  
+  ],
+  X:[
+    {t:"X-factor",d:"The undefinable quality that changes the calculation — you have it",g:false},
+    {t:"Exact enough",d:"Precision without perfectionism — accurate does not mean flawless",g:false},
+    {t:"Expressed",d:"Said, shown, released — the signal completing its journey",g:false},
+    {t:"Xenial",d:"Generously hospitable — including to unfamiliar parts of yourself, especially those",g:false},
+    {t:"X-axis",d:"The horizontal plane — left-right integration — the literal direction of bilateral work",g:true}
+  
+  ],
+  Y:[
+    {t:"Yielding wisely",d:"Strength that knows when to bend — not weakness, intelligence",g:false},
+    {t:"You're here",d:"Presence confirmed — the most important data point in the session",g:false},
+    {t:"Yours",d:"This belongs to you — the practice, the progress, the sovereignty",g:false},
+    {t:"Yes to this",d:"Consent to the present moment — choosing rather than enduring",g:false},
+    {t:"Yet becoming",d:"Still in process and still valid — the work is the arrival",g:false},
+    {t:"You belong here",d:"No audition required — membership was never conditional",g:false},
+    {t:"You showed up",d:"The complete requirement — nothing more was asked",g:false},
+    {t:"You did enough",d:"The honest metric — effort was real, that is enough",g:false},
+    {t:"You are not broken",d:"Adapted, not damaged — the single most important reframe",g:false},
+    {t:"Yew tree",d:"One of the oldest living things — associated with renewal and the continuity of life",g:false},
+    {t:"Yesterday is data not destiny",d:"The past informs but does not govern — the ledger is clear",g:false},
+    {t:"Youthful",d:"Energetic and fresh — the system renewing itself through practice",g:false},
+    {t:"Yearning",d:"Alive with genuine desire for growth — the appetite returning is a sign",g:false},
+    {t:"Yes-worthy",d:"Deserving of full, unqualified affirmation — no asterisk needed",g:false},
+    {t:"Young-at-heart",d:"Playful and open — not hardened by what you've been through",g:false},
+    {t:"Yielding",d:"Flexible wisdom — knowing when to bend is a form of strength",g:false},
+    {t:"Yourself",d:"The most important asset on this entire list — fully, unapologetically you",g:false},
+    {t:"Yearlong",d:"Committed for the distance — not just the easy days",g:false},
+    {t:"Yellow-bright",d:"Warm, sunny, impossible to ignore — the light you carry",g:false},
+    {t:"Yardstick",d:"A fixed, honest measure — the same length every time you use it",g:false},
+    {t:"Yak",d:"Built for altitude and cold that would stop almost anything else",g:false},
+    {t:"Yo-Yo Ma",d:"Plays with technical mastery in service of feeling, not performance for its own sake",g:false},
+    {t:"Yuri Gagarin",d:"Became the first human in space, a genuine leap into the unknown",g:false},
+    {t:"Yousuf Karsh",d:"Captured portraits that revealed something true about people the camera usually misses",g:false},
+    {t:"\"You reap what you sow.\"",d:"What you put in eventually comes back around as what you get out",g:false},
+    {t:"\"You can't pour from an empty cup.\"",d:"You have to take care of yourself before you can genuinely take care of others",g:false},
+    {t:"\"Your mileage may vary.\"",d:"What works for someone else may not land the same way for you, and that's fine",g:false},
+    {t:"Yielding (martial arts/physics principle — redirecting force rather than opposing it)",d:"Using an incoming force's own momentum instead of meeting it head-on",g:true},
+    {t:"Yarrow",d:"an old medicinal plant used to stop bleeding and speed healing; grows in poor soil, unbothered by neglect. Healing capacity that thrives without ideal conditions",g:false},
+    {t:"Yeast",d:"a small, living agent that transforms something flat and dense into something risen, given time and warmth. Small agents, large transformation",g:false},
+    {t:"Yoke",d:"historically distributed weight across two, so neither carried the full load alone. Shared burden as design, not failure",g:false}
+  
+  ],
+  Z:[
+    {t:"Zeroing in",d:"Focused, homing in on what matters — distraction dropping away",g:false},
+    {t:"Zero shame",d:"Not a tool here — never was, never will be",g:false},
+    {t:"Zero debt to yesterday",d:"The account is clear — today starts clean",g:false},
+    {t:"Zoned in",d:"Flow state — the reward of regulation, the proof of the practice",g:false},
+    {t:"Zen",d:"Present-moment clarity — nothing to fix in this moment, nothing missing",g:false},
+    {t:"Zone of Proximal Development",d:"The sweet spot between what you can do alone and with support — where growth actually happens",g:true}
+  
+  ]
+};
+
+var DEFAULT="ABCDEFGHIJKLMNOPQRSTUVWY".split("");
+var showFull=false,showXZ=false,showFilter=false,picks={};
+var selMap={};
+var tapTimes={};
+var reshuffleCount={};
+var sessionStart=Date.now();
+var sessionDate=new Date().toISOString().split("T")[0];
+var PKEY="hydrate_v2";
+var TODAY_LIST_KEY="hydrate_today_list";
+
+function syncTodayList(){
+  var sw=getSelWords();
+  try{
+    localStorage.setItem(TODAY_LIST_KEY,JSON.stringify({date:sessionDate,bangers:sw.bangers,those:sw.those}));
+  }catch(e){/* storage unavailable — silently skip, this is a convenience sync only */}
+}
+
+function getProfile(){var p=JSON.parse(localStorage.getItem(PKEY)||"null");if(!p){p={memberId:"anon_"+Math.random().toString(36).substr(2,9),startDate:sessionDate,sessions:[]};saveProfile(p);}return p;}
+function saveProfile(p){localStorage.setItem(PKEY,JSON.stringify(p));}
+function getStreak(p){if(!p.sessions.length)return 0;var s=1;for(var i=p.sessions.length-1;i>0;i--){if((new Date(p.sessions[i].date)-new Date(p.sessions[i-1].date))/86400000<=1.5)s++;else break;}return s;}
+function updateProfileStrip(){var p=getProfile(),done=p.sessions.length,pct=Math.min(100,Math.round((done/70)*100));document.getElementById("pdaynum").textContent="Day "+(done+1)+" of 70";var s=getStreak(p);document.getElementById("pstreak").textContent=s>1?s+" day streak":"";document.getElementById("pbar").style.width=pct+"%";if(done>0){var gap=Math.round((new Date(sessionDate)-new Date(p.sessions[done-1].date))/86400000);var g=document.getElementById("pgap");if(gap>3){g.textContent=gap+" days since last session. Welcome back.";g.style.display="block";}}}
+
+function selKey(l,w){return l+"||"+w;}
+function getSelClass(l,w){var v=selMap[selKey(l,w)];return v==="banger"?" sel-banger":v==="those"?" sel-those":"";}
+
+function handleTap(l,w,el){
+  var k=selKey(l,w),now=Date.now(),last=tapTimes[k]||0,isDouble=(now-last)<350;
+  tapTimes[k]=now;
+  var cur=selMap[k]||"none",next;
+  if(isDouble){next=(cur==="banger")?"none":"banger";}
+  else{if(cur==="none")next="those";else if(cur==="those")next="banger";else next="none";}
+  if(next==="none")delete selMap[k];
+  else selMap[k]=next;
+  var cls=el.className.replace(/ sel-those| sel-banger/g,"");
+  el.className=cls+(next==="banger"?" sel-banger":next==="those"?" sel-those":"");
+  updateSelColumn();updateBar();syncTodayList();
+}
+
+function getSelWords(){
+  var bangers=[],those=[];
+  Object.entries(selMap).forEach(function(e){var parts=e[0].split("||"),l=parts[0],w=parts[1];if(e[1]==="banger")bangers.push({l:l,w:w});else those.push({l:l,w:w});});
+  return{bangers:bangers,those:those};
+}
+function countSel(){return Object.keys(selMap).length;}
+
+function updateSelColumn(){
+  var sw=getSelWords(),n=countSel();
+  document.getElementById("selColCount").textContent=n>0?n+" word"+(n===1?"":"s"):"";
+  var list=document.getElementById("selList");
+  if(!n){list.innerHTML='<div class="sel-empty">Tap words below to build your list</div>';return;}
+  var html="";
+  if(sw.bangers.length){
+    html+='<div class="sel-section-lbl">\u2605 Bangers</div>';
+    sw.bangers.forEach(function(item){html+=`<span class="sel-item banger">\u2605 ${escH(item.w)} <span class="sel-letter">${item.l}</span></span>`;});
+  }
+  if(sw.those.length){
+    html+='<div class="sel-section-lbl">T.H.O.S.E.</div>';
+    sw.those.forEach(function(item){html+=`<span class="sel-item">\u2713 ${escH(item.w)} <span class="sel-letter">${item.l}</span></span>`;});
+  }
+  list.innerHTML=html;
+}
+
+function updateBar(){
+  var n=countSel();
+  document.getElementById("selbar").style.display=n>0?"flex":"none";
+  document.getElementById("selcount").textContent=n;
+  var need=Math.max(0,12-n);
+  document.getElementById("selneed").textContent=need>0?"need "+need+" more":"";
+  document.getElementById("calBtn").className="cal-btn"+(n>=12?" ready":"");
+  var statusEl=document.getElementById("pondStatus");
+  if(n>=12){
+    var p=getProfile(),label="";
+    if(p.hasPondAccess){
+      label="member access";
+    }else if(p.pondTrialStart){
+      var daysUsed=Math.floor((Date.now()-new Date(p.pondTrialStart).getTime())/86400000);
+      var left=Math.max(0,TRIAL_DAYS-daysUsed);
+      label=left>0?left+" day"+(left===1?"":"s")+" left in trial":"trial ended";
+    }else{
+      label=TRIAL_DAYS+"-day free trial";
+    }
+    statusEl.textContent=label;
+    statusEl.style.display="inline";
+  }else{
+    statusEl.style.display="none";
+  }
+  if(n>=12) maybeStartPondAudio();
+}
+
+var pondAudioStarted=false;
+function maybeStartPondAudio(){
+  if(pondAudioStarted) return;
+  pondAudioStarted=true;
+  var audio=document.getElementById("pondAudio");
+  var control=document.getElementById("pondAudioControl");
+  var btn=document.getElementById("pondAudioBtn");
+  control.classList.add("show");
+  audio.play().catch(function(){
+    // Autoplay was blocked — show a play prompt instead of failing silently
+    btn.textContent="\u25B6";
+    btn.setAttribute("aria-label","Play The Pond");
+  });
+  audio.addEventListener("ended", function(){
+    btn.textContent="\u25B6";
+    btn.setAttribute("aria-label","Play The Pond again");
+  });
+}
+function togglePondAudio(){
+  var audio=document.getElementById("pondAudio");
+  var btn=document.getElementById("pondAudioBtn");
+  if(audio.paused){
+    audio.play().catch(function(){});
+    btn.textContent="\u23F8";
+    btn.setAttribute("aria-label","Pause The Pond");
+  }else{
+    audio.pause();
+    btn.textContent="\u25B6";
+    btn.setAttribute("aria-label","Play The Pond");
+  }
+}
+
+var TRIAL_DAYS = 5;
+
+function recordSessionLocally(){
+  var sw=getSelWords(),allWords=sw.bangers.map(function(i){return i.w;}).concat(sw.those.map(function(i){return i.w;}));
+  var skipped=DEFAULT.filter(function(l){return!Object.keys(selMap).some(function(k){return k.startsWith(l+"||");});});
+  var p=getProfile(),dayNum=p.sessions.length+1,dur=Math.round((Date.now()-sessionStart)/1000);
+  // avoid double-recording the same calendar day if they revisit
+  if(p.sessions.length && p.sessions[p.sessions.length-1].date===sessionDate) return;
+  p.sessions.push({date:sessionDate,dayNum:dayNum,words:allWords,bangers:sw.bangers.map(function(i){return i.w;}),skipped:skipped,reshuffles:reshuffleCount,duration:dur});
+  saveProfile(p);
+  updateProfileStrip();
+}
+
+// NOTE: hasPondAccess is a local placeholder flag only — there is no real payment
+// or auth check here yet. Wiring this to a real subscription system is the next step.
+function goToPond(){
+  if(countSel()<12) return;
+  recordSessionLocally();
+  var p=getProfile();
+  if(p.hasPondAccess){
+    window.location.href="the-pond.html";
+    return;
+  }
+  if(!p.pondTrialStart){
+    p.pondTrialStart=new Date().toISOString();
+    saveProfile(p);
+  }
+  var daysUsed=Math.floor((Date.now()-new Date(p.pondTrialStart).getTime())/86400000);
+  if(daysUsed<TRIAL_DAYS){
+    window.location.href="the-pond.html";
+  }else{
+    window.location.href="index.html#pricing";
+  }
+}
+
+function escH(s){if(!s)return"";return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+function shuf(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function buildPicks(){picks={};Object.keys(DB).forEach(function(l){picks[l]=shuf(DB[l]).slice(0,3);});}
+function doShuffle(){showFull=false;document.getElementById("bFull").className="btn";buildPicks();renderGrid();}
+function toggleFull(){showFull=!showFull;document.getElementById("bFull").className="btn"+(showFull?" on":"");renderGrid();}
+function toggleXZ(){showXZ=!showXZ;document.getElementById("bXZ").className="btn"+(showXZ?" on":"");document.getElementById("bXZ").textContent=showXZ?"\u2212 X & Z":"+ X & Z";renderGrid();}
+function toggleFilter(){showFilter=!showFilter;document.getElementById("bFilt").className="btn"+(showFilter?" on":"");document.getElementById("fWrap").style.display=showFilter?"block":"none";if(!showFilter){document.getElementById("fInput").value="";renderGrid();}}
+function getLetters(){var b=DEFAULT.slice();if(showXZ){b.splice(b.indexOf("Y"),0,"X");b.push("Z");}return b;}
+function getAssets(l){var f=showFilter?(document.getElementById("fInput").value||""):"";f=f.toLowerCase().trim();var pool=DB[l]||[];if(f)return pool.filter(function(a){return a.t.toLowerCase().indexOf(f)>-1||a.d.toLowerCase().indexOf(f)>-1;});if(showFull)return pool;return picks[l]||pool.slice(0,3);}
+
+function esc(s){return String(s).replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function renderCard(cardEl,l,assets){
+  var ul=cardEl.querySelector(".alist");
+  ul.innerHTML=assets.map(function(a){
+    var cls="aitem"+(a.g?" glossary":"")+getSelClass(l,a.t);
+    return`<li class="${cls}" data-t="${esc(a.t)}" data-d="${esc(a.d)}" data-g="${a.g}" data-l="${l}">${escH(a.t)}</li>`;
+  }).join("");
+}
+function reshuffleCard(l,c){reshuffleCount[l]=(reshuffleCount[l]||0)+1;var pool=DB[l]||[],cur=Array.from(c.querySelectorAll(".aitem")).map(function(el){return el.dataset.t;});var fr=shuf(pool.filter(function(a){return cur.indexOf(a.t)===-1;})).slice(0,3);if(fr.length<3)fr=shuf(pool).slice(0,3);picks[l]=fr;renderCard(c,l,fr);}
+function renderGrid(){
+  var g=document.getElementById("grid");g.innerHTML="";
+  getLetters().forEach(function(l){
+    var assets=getAssets(l);if(!assets.length)return;
+    var card=document.createElement("div");card.className="card";
+    card.innerHTML=`<div class="wm">${l}</div><div class="card-top"><span class="cltr">${l}</span><button class="reshuffle">\u21bb</button></div><div class="chint">${l}${l.toLowerCase()} \u00b7 ${l.toLowerCase()}${l}</div><ul class="alist"></ul>`;
+    (function(letter,ce){ce.querySelector(".reshuffle").addEventListener("click",function(e){e.stopPropagation();reshuffleCard(letter,ce);},false);})(l,card);
+    g.appendChild(card);renderCard(card,l,assets);
+  });
+}
+
+var tipBox=document.getElementById("tipBox");
+document.addEventListener("click",function(e){
+  var item=e.target.closest(".aitem");
+  if(item){var l=item.dataset.l,w=item.dataset.t;if(l&&w)handleTap(l,w,item);e.stopPropagation();return;}
+  hideTip();
+},false);
+document.addEventListener("mouseover",function(e){var item=e.target.closest(".aitem");if(item)showTip(item,e);else hideTip();});
+document.addEventListener("mousemove",function(e){if(tipBox.classList.contains("show"))posTip(e);});
+function showTip(el,e){var d=el.dataset.d,isG=el.dataset.g==="true";if(!d)return;tipBox.innerHTML=(isG?`<div class="tip-g">Glossary term</div>`:"")+escH(d);tipBox.classList.add("show");posTip(e);}
+function posTip(e){var x=e.clientX||0,y=e.clientY||0,tw=tipBox.offsetWidth||220,th=tipBox.offsetHeight||60;tipBox.style.left=Math.min(x+12,window.innerWidth-tw-10)+"px";var top=y+18;if(top+th>window.innerHeight-10)top=y-th-8;tipBox.style.top=top+"px";}
+function hideTip(){tipBox.classList.remove("show");}
+
+buildPicks();renderGrid();updateProfileStrip();
+
+// ---------- Auth ----------
+var sb = supabase.createClient(
+  "https://fstsqqzgsonnlxrnaefj.supabase.co",
+  "sb_publishable_EqbVBsCog-4pdPoatNVMNg_Keyvcfrf"
+);
+var authMode = "signin";
+
+function setAuthTab(mode){
+  authMode = mode;
+  document.getElementById("tabSignIn").className = "auth-tab" + (mode === "signin" ? " active" : "");
+  document.getElementById("tabSignUp").className = "auth-tab" + (mode === "signup" ? " active" : "");
+  document.getElementById("authSubmitBtn").textContent = mode === "signin" ? "Sign In" : "Create Account";
+  document.getElementById("authError").textContent = "";
+}
+
+async function submitAuth(){
+  var email = document.getElementById("authEmail").value.trim();
+  var password = document.getElementById("authPassword").value;
+  var errEl = document.getElementById("authError");
+  var btn = document.getElementById("authSubmitBtn");
+  errEl.textContent = "";
+  if(!email || !password){ errEl.textContent = "Enter an email and password."; return; }
+  btn.disabled = true;
+  try{
+    var result = authMode === "signin"
+      ? await sb.auth.signInWithPassword({email: email, password: password})
+      : await sb.auth.signUp({email: email, password: password});
+    if(result.error){ errEl.textContent = result.error.message; btn.disabled = false; return; }
+    if(authMode === "signup" && result.data.user && !result.data.session){
+      errEl.style.color = "var(--sage-light)";
+      errEl.textContent = "Check your email to confirm your account, then sign in.";
+      btn.disabled = false;
+      return;
+    }
+    // signed in — onAuthStateChange handles hiding the gate
+  }catch(e){
+    errEl.textContent = "Something went wrong. Try again.";
+    console.error("auth error", e);
+  }
+  btn.disabled = false;
+}
+
+async function doSignOut(){
+  await sb.auth.signOut();
+}
+
+sb.auth.onAuthStateChange(function(event, session){
+  var gate = document.getElementById("authGate");
+  var logoutBtn = document.getElementById("logoutBtn");
+  if(session){
+    gate.classList.add("hidden");
+    logoutBtn.style.display = "block";
+  }else{
+    gate.classList.remove("hidden");
+    logoutBtn.style.display = "none";
+  }
+});
+
+sb.auth.getSession().then(function(res){
+  var gate = document.getElementById("authGate");
+  var logoutBtn = document.getElementById("logoutBtn");
+  if(res.data.session){
+    gate.classList.add("hidden");
+    logoutBtn.style.display = "block";
+  }else{
+    gate.classList.remove("hidden");
+    logoutBtn.style.display = "none";
+  }
+});
+</script>
+</body>
+</html>

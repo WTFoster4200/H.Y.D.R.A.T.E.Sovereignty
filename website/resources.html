@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources — H.Y.D.R.A.T.E. Sovereignty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #2c3e5a;
+  --blue: #4a6d8c;
+  --blue-mid: #7fa3be;
+  --blue-pale: #ddeaf3;
+  --blue-ghost: #f0f6fa;
+  --sage: #7a9e87;
+  --sage-light: #a8c4b0;
+  --cream: #faf8f3;
+  --tan: #ede8de;
+  --stone: #8a8478;
+  --charcoal: #3a3730;
+  --ink: #2a2824;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav {
+  position:fixed; top:0; width:100%; z-index:200;
+  padding:1.4rem 3.5rem;
+  display:flex; justify-content:space-between; align-items:center;
+  background:linear-gradient(to bottom,rgba(250,248,243,0.97) 60%,transparent);
+}
+.nav-wordmark {
+  font-family:'Spectral',serif; font-weight:400;
+  font-size:0.8rem; letter-spacing:0.28em; text-transform:uppercase;
+  color:var(--navy); text-decoration:none;
+}
+.nav-links { display:flex; gap:2.8rem; list-style:none; }
+.nav-links a {
+  font-family:'Jost',sans-serif; font-weight:200;
+  font-size:0.68rem; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--stone); text-decoration:none; transition:color 0.3s;
+}
+.nav-links a:hover { color:var(--navy); }
+
+/* HERO */
+.hero {
+  min-height:50vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:8rem 10vw 5rem;
+  text-align:center;
+  position:relative; overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%,rgba(127,163,190,0.09) 0%,transparent 65%),
+    var(--cream);
+}
+.hero-content { position:relative; z-index:1; max-width:620px; }
+.eyebrow {
+  font-family:'Jost',sans-serif; font-weight:200;
+  font-size:0.65rem; letter-spacing:0.42em; text-transform:uppercase;
+  color:var(--sage); display:block; margin-bottom:1.5rem;
+  opacity:0; animation:fadeUp 1s ease forwards 0.3s;
+}
+.hero-title {
+  font-family:'Spectral',serif; font-weight:300;
+  font-size:clamp(2.5rem,5vw,4rem);
+  color:var(--navy); line-height:1.1; margin-bottom:2rem;
+  opacity:0; animation:fadeUp 1.1s ease forwards 0.6s;
+}
+.hero-sub {
+  font-family:'Spectral',serif; font-style:italic;
+  font-size:clamp(0.95rem,1.6vw,1.15rem);
+  color:var(--stone); line-height:1.95;
+  opacity:0; animation:fadeUp 1.1s ease forwards 0.9s;
+}
+
+/* DISCLAIMER */
+.disclaimer {
+  padding:2.5rem 10vw;
+  background:var(--blue-ghost);
+  text-align:center;
+  border-top:0.5px solid rgba(127,163,190,0.2);
+  border-bottom:0.5px solid rgba(127,163,190,0.2);
+}
+.disclaimer p {
+  font-family:'Spectral',serif; font-style:italic;
+  font-size:0.95rem; color:var(--stone);
+  line-height:1.85; max-width:600px; margin:0 auto;
+}
+
+/* SECTIONS */
+.section { padding:6rem 10vw; position:relative; overflow:hidden; }
+.section-alt { background:var(--tan); }
+.section-dark { background:var(--navy); }
+
+.section-label {
+  display:block;
+  font-family:'Jost',sans-serif; font-weight:200;
+  font-size:0.62rem; letter-spacing:0.42em; text-transform:uppercase;
+  color:var(--sage); margin-bottom:3rem;
+}
+.section-dark .section-label { color:var(--sage-light); }
+
+/* RESOURCE CARDS */
+.resource-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:1.8rem;
+}
+
+.resource-card {
+  padding:2.4rem 2.2rem;
+  border:1px solid rgba(122,158,135,0.2);
+  background:var(--cream);
+  position:relative;
+  transition:border-color 0.3s, background 0.3s;
+}
+.resource-card:hover {
+  border-color:rgba(74,109,140,0.3);
+  background:var(--blue-ghost);
+}
+
+.section-alt .resource-card {
+  background:rgba(255,255,255,0.5);
+}
+.section-alt .resource-card:hover {
+  background:rgba(255,255,255,0.85);
+}
+
+.section-dark .resource-card {
+  border-color:rgba(127,163,190,0.15);
+  background:rgba(255,255,255,0.04);
+}
+.section-dark .resource-card:hover {
+  background:rgba(255,255,255,0.07);
+  border-color:rgba(127,163,190,0.3);
+}
+
+.resource-type {
+  font-family:'Jost',sans-serif; font-weight:200;
+  font-size:0.6rem; letter-spacing:0.38em; text-transform:uppercase;
+  color:var(--sage); display:block; margin-bottom:0.8rem;
+}
+.section-dark .resource-type { color:var(--sage-light); }
+
+.resource-title {
+  font-family:'Spectral',serif; font-weight:400;
+  font-size:1.25rem; color:var(--navy);
+  line-height:1.3; margin-bottom:0.4rem; display:block;
+}
+.section-dark .resource-title { color:var(--blue-pale); }
+
+.resource-author {
+  font-family:'Jost',sans-serif; font-weight:200;
+  font-size:0.72rem; letter-spacing:0.12em;
+  color:var(--stone); display:block; margin-bottom:1.2rem;
+}
+.section-dark .resource-author { color:rgba(221,234,243,0.45); }
+
+.resource-body {
+  font-family:'Spectral',serif; font-style:italic;
+  font-size:0.98rem; color:var(--stone); line-height:1.9;
+}
+.section-dark .resource-body { color:rgba(221,234,243,0.65); }
+
+.resource-connection {
+  margin-top:1.2rem;
+  padding-top:1.2rem;
+  border-top:0.5px solid rgba(122,158,135,0.2);
+  font-family:'Jost',sans-serif; font-weight:200;
+  font-size:0.68rem; letter-spacing:0.1em;
+  color:var(--blue-mid);
+}
+.section-dark .resource-connection {
+  border-top-color:rgba(127,163,190,0.15);
+  color:var(--blue-mid);
+}
+
+/* KEY LINE */
+.key-line {
+  font-family:'Spectral',serif; font-style:italic;
+  font-size:clamp(1.1rem,2vw,1.45rem);
+  color:var(--navy); line-height:1.8;
+  padding:2rem 2.5rem;
+  border-left:2px solid var(--blue-mid);
+  background:rgba(221,234,243,0.2);
+  max-width:680px; margin:4rem 0 0;
+}
+
+/* CORNER MARK */
+.corner-mark {
+  position:absolute; bottom:1.6rem; right:2rem;
+  width:38px; opacity:0.12; pointer-events:none;
+}
+.section-dark .corner-mark { opacity:0.35; }
+
+/* FOOTER */
+footer {
+  background:var(--navy); padding:5rem 10vw;
+  text-align:center; position:relative; overflow:hidden;
+}
+footer::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 110%,rgba(127,163,190,0.1) 0%,transparent 60%);
+}
+.footer-sign {
+  font-family:'Great Vibes',cursive;
+  font-size:1.9rem; color:var(--sage-light);
+  display:block; margin-bottom:2.5rem;
+  position:relative; z-index:1;
+}
+.footer-bottom {
+  display:flex; justify-content:space-between; align-items:center;
+  padding-top:2rem;
+  border-top:1px solid rgba(127,163,190,0.15);
+  position:relative; z-index:1;
+}
+.footer-wordmark {
+  font-family:'Spectral',serif; font-weight:300;
+  font-size:0.72rem; letter-spacing:0.3em; text-transform:uppercase;
+  color:rgba(221,234,243,0.3);
+}
+.footer-links { display:flex; gap:2rem; list-style:none; }
+.footer-links a {
+  font-family:'Jost',sans-serif; font-weight:200;
+  font-size:0.62rem; letter-spacing:0.22em; text-transform:uppercase;
+  color:rgba(221,234,243,0.3); text-decoration:none; transition:color 0.3s;
+}
+.footer-links a:hover { color:rgba(221,234,243,0.7); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(22px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.reveal {
+  opacity:0; transform:translateY(28px);
+  transition:opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay:0.15s; }
+.reveal-delay-2 { transition-delay:0.3s; }
+.reveal-delay-3 { transition-delay:0.45s; }
+
+@media(max-width:768px) {
+  nav { padding:1.2rem 1.5rem; }
+  .nav-links { display:none; }
+  .section { padding:5rem 6vw; }
+  .hero { padding:7rem 6vw 4rem; }
+  footer { padding:4rem 6vw; }
+  .footer-bottom { flex-direction:column; gap:1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-wordmark" href="hydrate-v2.html">H.Y.D.R.A.T.E. Sovereignty</a>
+  <ul class="nav-links">
+    <li><a href="hydrate-v2.html#framework">The Framework</a></li>
+    <li><a href="hydrate-v2.html#steps">12 Steps</a></li>
+    <li><a href="trickle-flex.html">Sovereignty Lab</a></li>
+    <li><a href="hydrate-v2.html#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Going Deeper</span>
+    <h1 class="hero-title">Resources</h1>
+    <p class="hero-sub">
+      A beggar pointing where he found food.<br>
+      These are the materials that shaped this program.<br>
+      Take what serves you. Leave what doesn't.
+    </p>
+  </div>
+</section>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer reveal">
+  <p>
+    These are personal recommendations, not clinical endorsements.
+    This program draws on these resources but is not affiliated with
+    their authors. Read what serves your nervous system
+    and trust your own experience of what helps.
+  </p>
+</div>
+
+<!-- BOOKS -->
+<section class="section">
+  <span class="section-label reveal">Books</span>
+  <div class="resource-grid">
+
+    <div class="resource-card reveal">
+      <span class="resource-type">Book</span>
+      <span class="resource-title">Complex PTSD: From Surviving to Thriving</span>
+      <span class="resource-author">Pete Walker</span>
+      <p class="resource-body">
+        The book that started this program. Written by someone who
+        has lived with CPTSD as well as worked clinically with it.
+        Practical, honest, and unusually free of the shame that
+        pervades most trauma literature. The inner critic work alone
+        is worth the read. If you recognize yourself on the first page,
+        keep going.
+      </p>
+      <p class="resource-connection">
+        Foundational to the entire HYDRATE framework &mdash;
+        particularly Steps 5, 6, and 9.
+      </p>
+    </div>
+
+    <div class="resource-card reveal reveal-delay-1">
+      <span class="resource-type">Book</span>
+      <span class="resource-title">Healing Developmental Trauma</span>
+      <span class="resource-author">Laurence Heller &amp; Aline LaPierre</span>
+      <p class="resource-body">
+        The NARM framework &mdash; NeuroAffective Relational Model &mdash;
+        applied to the specific wounds of early developmental failure.
+        More clinical than Pete Walker but still readable. Where Walker
+        gives you language for what happened, Heller and LaPierre give
+        you a map of how it lives in the body and the relational patterns
+        it creates. Essential for understanding why the nervous system
+        behaves the way it does in relationship.
+      </p>
+      <p class="resource-connection">
+        Directly informs the Ask the Body principle and Steps 3, 4, and 8.
+      </p>
+    </div>
+
+    <div class="resource-card reveal reveal-delay-2">
+      <span class="resource-type">Book</span>
+      <span class="resource-title">Anxiety Rx</span>
+      <span class="resource-author">Russell Kennedy</span>
+      <p class="resource-body">
+        Kennedy's central insight is both simple and underused:
+        you cannot heal a feeling problem with a thinking solution.
+        Anxiety is stored in the body as sensation, not as thought,
+        and it needs to be approached where it actually lives &mdash;
+        which is in the nervous system, not the mind.
+        His framing of anxiety as the inner child's alarm is one of
+        the clearest bridges between somatic experience and
+        accessible language.
+      </p>
+      <p class="resource-connection">
+        Connects directly to the ground fault metaphor and the
+        inner child as nervous system voice.
+      </p>
+    </div>
+
+    <div class="resource-card reveal reveal-delay-3">
+      <span class="resource-type">Book</span>
+      <span class="resource-title">The Unopened Gift</span>
+      <span class="resource-author">Dan Newby &amp; Lucy Núñez</span>
+      <p class="resource-body">
+        A primer on emotional literacy — plain definitions of
+        several hundred emotions and what they are actually for.
+        Most of us were never taught to name what we feel with
+        any precision. This book gives you the vocabulary.
+        For people who experience their emotions in hindsight,
+        or not at all, having a catalogue of what feelings look like
+        from the outside is a practical starting point.
+        Emotions aren't in competition with reason &mdash;
+        they are information. This book treats them that way.
+      </p>
+      <p class="resource-connection">
+        Directly supports the alexithymia thread and Ask the Body &mdash;
+        useful for anyone who needs language before they can
+        begin to listen.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="key-line reveal">
+    You cannot heal a feeling problem with a thinking solution.<br>
+    <span style="font-size:0.85em;opacity:0.7;">&mdash; Russell Kennedy</span>
+  </div>
+
+  <svg class="corner-mark" viewBox="0 0 60 80" fill="none">
+    <defs><radialGradient id="rg1" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#7fa3be"/><stop offset="100%" stop-color="#1e2e42"/></radialGradient></defs>
+    <path d="M30 3 C30 3,7 33,7 50 C7 64 17.5 75 30 75 C42.5 75 53 64 53 50 C53 33 30 3 30 3Z" fill="url(#rg1)"/>
+    <text x="30" y="60" text-anchor="middle" font-family="Great Vibes,cursive" font-size="38" fill="rgba(255,255,255,0.88)">S</text>
+  </svg>
+</section>
+
+<!-- PODCASTS -->
+<section class="section section-alt">
+  <span class="section-label reveal">Podcasts</span>
+  <div class="resource-grid">
+
+    <div class="resource-card reveal">
+      <span class="resource-type">Podcast</span>
+      <span class="resource-title">Transforming Trauma</span>
+      <span class="resource-author">The NARM Training Institute</span>
+      <p class="resource-body">
+        A podcast from the NARM Training Institute extending the
+        NeuroAffective Relational Model into conversation form.
+        Useful for people who absorb material better through listening
+        than reading, or who want to hear the concepts applied to
+        real clinical situations. A natural companion to
+        Healing Developmental Trauma.
+      </p>
+      <p class="resource-connection">
+        Developmental trauma, nervous system patterns,
+        relational healing.
+      </p>
+    </div>
+
+    <div class="resource-card reveal reveal-delay-1">
+      <span class="resource-type">Podcast</span>
+      <span class="resource-title">Stuck Not Broken</span>
+      <span class="resource-author">Justin Sunseri</span>
+      <p class="resource-body">
+        Polyvagal theory without the psychobabble or the woo.
+        Justin Sunseri makes the structural biology of the nervous
+        system genuinely accessible &mdash; which is exactly what
+        this program tries to do. If the science in HYDRATE resonates
+        and you want to go deeper without wading through academic
+        literature, start here.
+      </p>
+      <p class="resource-connection">
+        Directly supports the polyvagal ladder, the three states,
+        and the science behind why the exercises work.
+      </p>
+    </div>
+
+  </div>
+
+  <svg class="corner-mark" viewBox="0 0 60 80" fill="none">
+    <defs><radialGradient id="rg2" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#7fa3be"/><stop offset="100%" stop-color="#1e2e42"/></radialGradient></defs>
+    <path d="M30 3 C30 3,7 33,7 50 C7 64 17.5 75 30 75 C42.5 75 53 64 53 50 C53 33 30 3 30 3Z" fill="url(#rg2)"/>
+    <text x="30" y="60" text-anchor="middle" font-family="Great Vibes,cursive" font-size="38" fill="rgba(255,255,255,0.88)">S</text>
+  </svg>
+</section>
+
+<!-- HUMAN BILL OF RIGHTS -->
+<section class="section">
+  <span class="section-label reveal">Reference Tool &nbsp;·&nbsp; Pete Walker</span>
+  <div class="resource-grid">
+    <div class="resource-card reveal" style="grid-column: 1 / -1; max-width:760px;">
+      <span class="resource-type">Complex PTSD: From Surviving to Thriving &nbsp;·&nbsp; Toolbox #2</span>
+      <span class="resource-title">The Human Bill of Rights</span>
+      <span class="resource-author">Pete Walker</span>
+      <div style="margin-top:1.5rem;columns:2;column-gap:2.5rem;column-rule:0.5px solid rgba(122,158,135,0.2);">
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have the right to be treated with respect.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have the right to say no.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have the right to make mistakes.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have the right to reject unsolicited advice or feedback.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have the right to negotiate for change.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have the right to change my mind or my plans.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have a right to change my circumstances or course of action.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have the right to have my own feelings, beliefs, opinions, preferences, etc.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have the right to protest sarcasm, destructive criticism, or unfair treatment.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have a right to feel angry and to express it non-abusively.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have a right to refuse to take responsibility for anyone else's problems.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have a right to refuse to take responsibility for anyone's bad behavior.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have a right to feel ambivalent and to occasionally be inconsistent.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have a right to play, waste time and not always be productive.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have a right to occasionally be childlike and immature.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have a right to complain about life's unfairness and injustices.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have a right to occasionally be irrational in safe ways.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have a right to seek healthy and mutually supportive relationships.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have a right to ask friends for a modicum of help and emotional support.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have a right to complain and verbally ventilate in moderation.</p>
+        <p class="resource-body" style="break-inside:avoid;margin-bottom:0.7rem;">I have a right to grow, evolve and prosper.</p>
+      </div>
+      <p style="font-family:'Spectral',serif;font-style:italic;font-size:1rem;color:var(--navy);margin-top:1.8rem;font-weight:500;text-align:center;">Anything less is sub human.</p>
+    </div>
+  </div>
+</section>
+
+<!-- A NOTE ON THE LIST -->
+<section class="section section-dark">
+  <div style="max-width:640px;">
+    <span class="section-label reveal">A note on this list</span>
+    <p class="body-text reveal reveal-delay-1" style="font-family:'Spectral',serif;font-style:italic;font-size:clamp(1rem,1.7vw,1.2rem);color:rgba(221,234,243,0.75);line-height:2.1;margin-bottom:1.8rem;">
+      These are the three resources that most directly shaped this
+      program. Not a comprehensive bibliography. Not clinical endorsements.
+      Just the materials that helped one person make sense of his own
+      nervous system and build something that might help others do the same.
+    </p>
+    <p class="body-text reveal reveal-delay-2" style="font-family:'Spectral',serif;font-style:italic;font-size:clamp(1rem,1.7vw,1.2rem);color:rgba(221,234,243,0.75);line-height:2.1;margin-bottom:1.8rem;">
+      The program itself is anecdotal in origin. The science underneath
+      it is real. Where those two things meet is where the work happens.
+      Any of these authors would likely say the same thing about their
+      own work &mdash; the map is not the territory, and your nervous
+      system is the only territory that matters here.
+    </p>
+    <p class="body-text reveal reveal-delay-3" style="font-family:'Spectral',serif;font-style:italic;font-size:clamp(1rem,1.7vw,1.2rem);color:rgba(221,234,243,0.75);line-height:2.1;">
+      Read what lands. Put down what doesn't.
+      Your nervous system knows the difference.
+    </p>
+  </div>
+
+  <svg class="corner-mark" viewBox="0 0 60 80" fill="none">
+    <defs><radialGradient id="rg3" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#7fa3be"/><stop offset="100%" stop-color="#1e2e42"/></radialGradient><radialGradient id="rg3g" cx="35%" cy="25%" r="45%"><stop offset="0%" stop-color="rgba(255,255,255,0.4)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></radialGradient></defs>
+    <path d="M30 3 C30 3,7 33,7 50 C7 64 17.5 75 30 75 C42.5 75 53 64 53 50 C53 33 30 3 30 3Z" fill="url(#rg3)"/>
+    <path d="M30 3 C30 3,7 33,7 50 C7 64 17.5 75 30 75 C42.5 75 53 64 53 50 C53 33 30 3 30 3Z" fill="url(#rg3g)"/>
+    <text x="30" y="60" text-anchor="middle" font-family="Great Vibes,cursive" font-size="38" fill="rgba(255,255,255,0.92)">S</text>
+  </svg>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-sign">Stay Hydrated.</span>
+  <div class="footer-bottom">
+    <span class="footer-wordmark">H.Y.D.R.A.T.E. Sovereignty</span>
+    <ul class="footer-links">
+      <li><a href="hydrate-v2.html#framework">Framework</a></li>
+      <li><a href="hydrate-v2.html#steps">12 Steps</a></li>
+      <li><a href="trickle-flex.html">Sovereignty Lab</a></li>
+      <li><a href="hydrate-v2.html#about">About</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold:0.1, rootMargin:'0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
