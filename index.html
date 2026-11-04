@@ -83,6 +83,14 @@
     }
     .hero-cta{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:fadeUp 1s ease .8s both;}
 
+
+    /* Rotating, accessible identity billboard */
+    .hero-billboard{width:min(100%,800px);min-height:125px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.3rem;padding:1rem 0;}
+    .hero-billboard-text{font-family:'Great Vibes',cursive;font-size:clamp(1.75rem,4vw,3.1rem);line-height:1.35;color:var(--navy-deep);transition:opacity .3s ease;}
+    .hero-billboard-text.fading{opacity:0;}
+    .hero-identity{font-size:clamp(.9rem,1.8vw,1.08rem);line-height:1.65;max-width:700px;margin:0 auto 1.4rem;color:var(--text-mid);}
+    .hero-identity strong{display:block;font-size:clamp(1.5rem,3.5vw,2.3rem);font-weight:500;color:var(--navy);letter-spacing:.04em;}
+    @media(prefers-reduced-motion:reduce){.hero-billboard-text{transition:none}}
     /* SHARED SECTION */
     section{padding:6rem 2rem}
     .section-inner{max-width:760px;margin:0 auto}
@@ -212,6 +220,9 @@
   <h1 class="hero-title">H.Y.D.R.A.T.E.<span class="hero-tm">™</span></h1>
   <p class="hero-sovereignty">Sovereignty</p>
   <p class="hero-tagline">There is no place for shame in recovery.</p>
+  <div class="hero-billboard" aria-label="Reflections on identity and recovery"><p id="heroBillboardText" class="hero-billboard-text">What if you're not the problem?</p></div>
+  <p class="hero-identity">The whole world is going to try to tell you who you are.<strong>Get there first.</strong></p>
+
   <div class="hero-cta">
     <a href="system-rewrite.html" class="btn-primary">The System Re-Write™</a>
     <a href="program.html" class="btn-secondary">Greetings from The Program</a>
@@ -352,5 +363,40 @@
   <p style="margin-top:.8rem;font-style:italic;opacity:.55;">Stay Hydrated.</p>
 </footer>
 
+<script>
+(function(){
+  var statements=[
+    "People pleasers don't need moral inventory. They need boundaries.",
+    "Broken and exhausted are not the same thing.",
+    "Are the survival tactics still necessary?",
+    "Needs are not selfish or wrong.",
+    "You are not defined by your worst decision.",
+    "You are not a mistake.",
+    "Asking a perfectionist for a confession is like kicking a wounded dog for blocking traffic.",
+    "You don't owe anyone your suffering.",
+    "What if you're not the problem?",
+    "Who voices your inner critic?",
+    "Who are you when there's no role to perform?",
+    "Are you your own advocate?",
+    "Check for assholes before changing your act."
+  ];
+  var el=document.getElementById("heroBillboardText");if(!el)return;
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var previous=-1;try{previous=Number(sessionStorage.getItem("hydrate-last-billboard"));}catch(e){}
+  var order=statements.map(function(_,i){return i;});
+  for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=order[i];order[i]=order[j];order[j]=tmp;}
+  if(order[0]===previous && order.length>1){var swap=order[0];order[0]=order[1];order[1]=swap;}
+  var cursor=0,timer;
+  function show(){var index=order[cursor];el.textContent=statements[index];try{sessionStorage.setItem("hydrate-last-billboard",String(index));}catch(e){}
+    cursor++;if(cursor===order.length){cursor=0;var last=order[order.length-1];for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}if(order[0]===last){var t=order[0];order[0]=order[1];order[1]=t;}}
+    if(reduced)return;
+    var words=statements[index].split(/\\s+/).length;
+    var duration=Math.max(2200,Math.min(7800,1300+words*360));
+    timer=setTimeout(function(){if(document.hidden){timer=setTimeout(next,1000);}else{next();}},duration);
+  }
+  function next(){if(document.hidden){timer=setTimeout(next,1000);return;}el.classList.add("fading");setTimeout(function(){show();el.classList.remove("fading");},300);}
+  show();
+})();
+</script>
 </body>
 </html>
