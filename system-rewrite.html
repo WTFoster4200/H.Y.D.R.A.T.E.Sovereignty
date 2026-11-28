@@ -93,7 +93,7 @@ body{font-family:"Jost",sans-serif;font-weight:300;background:var(--warm-white);
 .aitem.sel-those::before{content:"\2713";color:var(--sage);font-size:11px;}
 .aitem.sel-banger{color:var(--gold);font-weight:500;background:rgba(201,169,110,.12);}
 .aitem.sel-banger::before{content:"\2605";color:var(--gold);font-size:11px;}
-.tip-box{position:fixed;z-index:9999;background:var(--navy-deep);color:var(--cream);font-size:12px;font-family:"Jost",sans-serif;font-weight:300;line-height:1.55;padding:9px 12px;border-radius:8px;max-width:220px;box-shadow:0 4px 20px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .15s;}
+.tip-box{position:fixed;z-index:9999;background:var(--navy-deep);color:var(--cream);font-size:12px;font-family:"Jost",sans-serif;font-weight:300;line-height:1.55;padding:9px 12px;border-radius:8px;max-width:220px;box-shadow:0 4px 20px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .3s;}
 .tip-box.show{opacity:1;}
 .tip-g{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-light);margin-bottom:3px;}
 .selbar{position:fixed;bottom:0;left:0;right:0;z-index:500;background:var(--navy-deep);display:none;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid rgba(255,255,255,.12);}
@@ -144,7 +144,7 @@ body{font-family:"Jost",sans-serif;font-weight:300;background:var(--warm-white);
 .pond-audio-btn:hover{background:rgba(122,158,142,.32);}
 .pond-audio-label{writing-mode:vertical-rl;font-family:"Great Vibes",cursive;font-size:13px;color:var(--sage-light);letter-spacing:.05em;opacity:.85;}
 /* Guest-first account controls */
-.auth-account-entry{position:fixed;right:12px;bottom:12px;z-index:700;background:var(--navy-deep);color:var(--cream);border:1px solid var(--sage);padding:9px 13px;border-radius:22px;font:400 12px Jost,sans-serif;cursor:pointer;}
+.auth-account-entry{background:var(--navy-deep);color:var(--cream);border:1px solid var(--sage);padding:9px 13px;border-radius:8px;font:400 12px Jost,sans-serif;cursor:pointer;text-align:left;max-width:100%;}
 .auth-guest-continue{display:block;width:100%;margin-top:12px;padding:10px;border:1px solid var(--sage);background:transparent;color:var(--navy-deep);font:400 13px Jost,sans-serif;cursor:pointer;}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -165,7 +165,7 @@ body{font-family:"Jost",sans-serif;font-weight:300;background:var(--warm-white);
     <button class="auth-guest-continue" onclick="closeAuth()">Continue without an account</button>
   </div>
 </div>
-<button class="auth-account-entry" id="accountEntryBtn" onclick="openAuth()">Optional: Sign in / Create account</button>
+
 <button class="auth-logout" id="logoutBtn" style="display:none;" onclick="doSignOut()">Log out</button>
 <div class="confirm-banner" id="confirmBanner">&#10003; Email confirmed &mdash; you're in.</div>
 <div class="global-toast" id="customWordToast"></div>
@@ -197,6 +197,7 @@ body{font-family:"Jost",sans-serif;font-weight:300;background:var(--warm-white);
   <div class="profile-bar-wrap"><div class="profile-bar-fill" id="pbar"></div></div>
   <div class="profile-gap" id="pgap"></div>
 </div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:var(--navy-deep);color:var(--cream);font-size:12px;"><span>Practice freely. No account required.</span><button class="auth-account-entry" id="accountEntryBtn" onclick="openAuth()"><strong>Sign in / Create account</strong><br><span>Build your progress history and discover patterns as account tracking becomes available.</span></button></div>
 <div class="ctrls">
   <button class="btn" id="bShuf" onclick="doShuffle()">↻ Shuffle</button>
   <button class="btn" id="bFilt" onclick="toggleFilter()">Filter</button>
@@ -2598,17 +2599,17 @@ function renderGrid(){
   });
 }
 
-var tipBox=document.getElementById("tipBox");
+var tipBox=document.getElementById("tipBox"),tipTimer;
 document.addEventListener("click",function(e){
   var item=e.target.closest(".aitem");
-  if(item){var l=item.dataset.l,w=item.dataset.t;if(l&&w)handleTap(l,w,item);e.stopPropagation();return;}
+  if(item){var l=item.dataset.l,w=item.dataset.t;if(l&&w)handleTap(l,w,item);showTip(item,e);e.stopPropagation();return;}
   hideTip();
 },false);
 document.addEventListener("mouseover",function(e){var item=e.target.closest(".aitem");if(item)showTip(item,e);else hideTip();});
 document.addEventListener("mousemove",function(e){if(tipBox.classList.contains("show"))posTip(e);});
-function showTip(el,e){var d=el.dataset.d,isG=el.dataset.g==="true";if(!d)return;tipBox.innerHTML=(isG?`<div class="tip-g">Glossary term</div>`:"")+escH(d);tipBox.classList.add("show");posTip(e);}
+function showTip(el,e){var d=el.dataset.d,isG=el.dataset.g==="true";if(!d){hideTip();return;}clearTimeout(tipTimer);tipBox.innerHTML=(isG?`<div class="tip-g">Glossary term</div>`:"")+escH(d);tipBox.classList.add("show");posTip(e);tipTimer=setTimeout(hideTip,4000);}
 function posTip(e){var x=e.clientX||0,y=e.clientY||0,tw=tipBox.offsetWidth||220,th=tipBox.offsetHeight||60;tipBox.style.left=Math.min(x+12,window.innerWidth-tw-10)+"px";var top=y+18;if(top+th>window.innerHeight-10)top=y-th-8;tipBox.style.top=top+"px";}
-function hideTip(){tipBox.classList.remove("show");}
+function hideTip(){clearTimeout(tipTimer);tipBox.classList.remove("show");}
 
 buildPicks();renderGrid();updateProfileStrip();
 
@@ -2690,6 +2691,7 @@ sb.auth.getSession().then(function(res){
   if(res.data.session){
     gate.classList.add("hidden");
     logoutBtn.style.display = "block";
+    document.getElementById("accountEntryBtn").style.display = "none";
   }else{
     gate.classList.add("hidden");
     logoutBtn.style.display = "none";
